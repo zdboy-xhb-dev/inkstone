@@ -49,7 +49,7 @@ const cfg = JSON.parse(read(config));
 assert.equal(cfg.bundle.windows.webviewInstallMode.type, 'embedBootstrapper');
 assert.equal(cfg.bundle.windows.nsis.installerHooks, 'windows/webview2.nsh');
 assert.equal(cfg.build.beforeBundleCommand, undefined);
-assert.equal(cfg.version, '0.3.8');
+assert.equal(cfg.version, JSON.parse(read(join(root, 'package.json'))).version);
 const project = join(out, 'project'), target = join(out, 'target'), tmp = join(out, 'tmp');
 const triple = 'x86_64-pc-windows-msvc';
 const release = join(target, triple, 'release'), tools = join(target, '.tauri');

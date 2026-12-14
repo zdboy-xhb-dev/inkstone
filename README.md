@@ -17,14 +17,14 @@
   <a href="https://github.com/zdboy-xhb-dev/inkstone/releases/latest"><img alt="最新版本" src="https://img.shields.io/github/v/release/zdboy-xhb-dev/inkstone?label=release&amp;color=107c70"></a>
   <a href="./LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-30363d"></a>
   <br>
-  <a href="https://github.com/zdboy-xhb-dev/inkstone/releases/download/v0.3.8/Inkstone_0.3.8_x64-setup.exe"><img alt="下载 Windows x64 安装版" src="https://img.shields.io/badge/Windows%20x64-Installer-0078d4"></a>
-  <a href="https://github.com/zdboy-xhb-dev/inkstone/releases/download/v0.3.8/Inkstone_0.3.8_x64-portable.zip"><img alt="下载 Windows x64 便携版" src="https://img.shields.io/badge/Portable-ZIP-107c70"></a>
+  <a href="https://github.com/zdboy-xhb-dev/inkstone/releases/download/v0.38.1/Inkstone_0.38.1_x64-setup.exe"><img alt="下载 Windows x64 安装版" src="https://img.shields.io/badge/Windows%20x64-Installer-0078d4"></a>
+  <a href="https://github.com/zdboy-xhb-dev/inkstone/releases/download/v0.38.1/Inkstone_0.38.1_x64-portable.zip"><img alt="下载 Windows x64 便携版" src="https://img.shields.io/badge/Portable-ZIP-107c70"></a>
 </p>
 
 <p align="center">
   <a href="https://zdboy-xhb-dev.github.io/inkstone/">官网</a> ·
-  <a href="https://github.com/zdboy-xhb-dev/inkstone/releases/download/v0.3.8/Inkstone_0.3.8_x64-setup.exe"><strong>下载安装版</strong></a> ·
-  <a href="https://github.com/zdboy-xhb-dev/inkstone/releases/download/v0.3.8/Inkstone_0.3.8_x64-portable.zip">便携版 ZIP</a> ·
+  <a href="https://github.com/zdboy-xhb-dev/inkstone/releases/download/v0.38.1/Inkstone_0.38.1_x64-setup.exe"><strong>下载安装版</strong></a> ·
+  <a href="https://github.com/zdboy-xhb-dev/inkstone/releases/download/v0.38.1/Inkstone_0.38.1_x64-portable.zip">便携版 ZIP</a> ·
   <a href="./USAGE.md">使用手册</a> ·
   <a href="https://github.com/zdboy-xhb-dev/inkstone/releases">发布记录</a>
 </p>
@@ -53,10 +53,12 @@
 
 ## 下载与安装
 
+安装后，在 Windows 开始菜单搜索 **墨页** 或 **Inkstone**。安装向导最后一步可以选择创建桌面快捷方式。卸载时，在安装目录双击 `卸载墨页.exe`，也可以使用 Windows「已安装的应用」。
+
 | Windows x64 | 怎么选 |
 | --- | --- |
-| [安装版 EXE](https://github.com/zdboy-xhb-dev/inkstone/releases/download/v0.3.8/Inkstone_0.3.8_x64-setup.exe) | 第一次使用推荐。为当前用户安装，自动检测 WebView2，缺少时联网下载安装。 |
-| [便携版 ZIP](https://github.com/zdboy-xhb-dev/inkstone/releases/download/v0.3.8/Inkstone_0.3.8_x64-portable.zip) | 已有 WebView2，想免安装使用。完整解压后，双击 `Inkstone-win32-x64/Inkstone.exe`。 |
+| [安装版 EXE](https://github.com/zdboy-xhb-dev/inkstone/releases/download/v0.38.1/Inkstone_0.38.1_x64-setup.exe) | 第一次使用推荐。为当前用户安装，自动检测 WebView2，缺少时联网下载安装。 |
+| [便携版 ZIP](https://github.com/zdboy-xhb-dev/inkstone/releases/download/v0.38.1/Inkstone_0.38.1_x64-portable.zip) | 已有 WebView2，想免安装使用。完整解压后，双击 `Inkstone-win32-x64/Inkstone.exe`。 |
 
 两版都需要 [Microsoft Edge WebView2](https://developer.microsoft.com/zh-cn/microsoft-edge/webview2/#download-section)。偏好、阅读进度和草稿保存在当前 Windows 用户目录，复制便携文件夹不会把它们一起带走。
 
@@ -65,10 +67,10 @@
 <details>
 <summary>如何核对下载文件？</summary>
 
-0.3.8 的 Windows 程序未签名。请将下载文件的 SHA-256 与[校验清单](https://github.com/zdboy-xhb-dev/inkstone/releases/download/v0.3.8/SHA256SUMS.txt)中对应的值比较。来源不明或摘要不符时，请勿运行。
+0.38.1 的 Windows 程序未签名。请将下载文件的 SHA-256 与[校验清单](https://github.com/zdboy-xhb-dev/inkstone/releases/download/v0.38.1/SHA256SUMS.txt)中对应的值比较。来源不明或摘要不符时，请勿运行。
 
 ```powershell
-Get-FileHash .\Inkstone_0.3.8_x64-setup.exe -Algorithm SHA256
+Get-FileHash .\Inkstone_0.38.1_x64-setup.exe -Algorithm SHA256
 ```
 
 </details>

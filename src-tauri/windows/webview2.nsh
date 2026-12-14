@@ -1,8 +1,78 @@
 ; SPDX-License-Identifier: MIT
-; Tauri registers all Markdown extensions under the same file class.
-; Use the document icon embedded by build.rs instead of the shortcut icon.
+; Keep the product ID and executable stable for upgrades. Only the shell label
+; is bilingual so Windows Search can find the reader under either name.
+!define INKSTONE_LINK "墨页 Inkstone.lnk"
+Var InkstoneInstalledExe
+
+; Only touch links that target this installation, never another app's link.
+!macro InkstoneRemoveOwned path exe
+  !insertmacro IsShortcutTarget "${path}" "${exe}"
+  Pop $0
+  ${If} $0 = 1
+    Delete "${path}"
+  ${EndIf}
+!macroend
+
+!macro InkstoneInstallLink folder
+  !insertmacro IsShortcutTarget "${folder}\${INKSTONE_LINK}" "$InkstoneInstalledExe"
+  Pop $0
+  ${If} $0 = 1
+  ${OrIfNot} ${FileExists} "${folder}\${INKSTONE_LINK}"
+    ClearErrors
+    CreateShortcut "${folder}\${INKSTONE_LINK}" "$InkstoneInstalledExe" "" "$InkstoneInstalledExe" 0 SW_SHOWNORMAL "" "墨页 Inkstone"
+    ${IfNot} ${Errors}
+      !insertmacro SetLnkAppUserModelId "${folder}\${INKSTONE_LINK}"
+      !insertmacro InkstoneRemoveOwned "${folder}\${PRODUCTNAME}.lnk" "$InkstoneInstalledExe"
+    ${EndIf}
+  ${EndIf}
+!macroend
+
+; Tauri creates the optional interactive desktop link on the finish page,
+; after POSTINSTALL. Rename that link only if the user chose to create it.
+Function .onGUIEnd
+  ${If} $InkstoneInstalledExe != ""
+    !insertmacro IsShortcutTarget "$DESKTOP\Inkstone.lnk" "$InkstoneInstalledExe"
+    Pop $0
+    ${If} $0 = 1
+      ${If} ${FileExists} "$DESKTOP\${INKSTONE_LINK}"
+        !insertmacro IsShortcutTarget "$DESKTOP\${INKSTONE_LINK}" "$InkstoneInstalledExe"
+        Pop $0
+        ${If} $0 = 1
+          Delete "$DESKTOP\Inkstone.lnk"
+        ${EndIf}
+      ${Else}
+        Rename "$DESKTOP\Inkstone.lnk" "$DESKTOP\${INKSTONE_LINK}"
+      ${EndIf}
+    ${EndIf}
+  ${EndIf}
+FunctionEnd
+
 !macro NSIS_HOOK_POSTINSTALL
+  ; Keep the registered uninstall.exe and provide the same uninstaller by
+  ; its Chinese name for users browsing the installation directory.
+  WriteUninstaller "$INSTDIR\卸载墨页.exe"
   WriteRegStr SHCTX "Software\Classes\Markdown 文稿\DefaultIcon" "" '$\"$INSTDIR\${MAINBINARYNAME}.exe$\",-32514'
+  ${If} $NoShortcutMode != 1
+    StrCpy $InkstoneInstalledExe "$INSTDIR\${MAINBINARYNAME}.exe"
+    !insertmacro InkstoneInstallLink "$SMPROGRAMS"
+    ${If} $UpdateMode = 1
+    ${OrIf} $PassiveMode = 1
+    ${OrIf} ${Silent}
+      !insertmacro InkstoneInstallLink "$DESKTOP"
+    ${EndIf}
+    ClearErrors
+  ${EndIf}
+!macroend
+
+!macro NSIS_HOOK_POSTUNINSTALL
+  Delete "$INSTDIR\卸载墨页.exe"
+  ; The template first attempts removal before this hook. Only remove if empty.
+  RMDir "$INSTDIR"
+  ${If} $UpdateMode != 1
+    !insertmacro InkstoneRemoveOwned "$SMPROGRAMS\${INKSTONE_LINK}" "$INSTDIR\${MAINBINARYNAME}.exe"
+    !insertmacro InkstoneRemoveOwned "$DESKTOP\${INKSTONE_LINK}" "$INSTDIR\${MAINBINARYNAME}.exe"
+    ClearErrors
+  ${EndIf}
 !macroend
 
 ; Input $R0, output $R1. Accept four decimal version fields, not all zero.
