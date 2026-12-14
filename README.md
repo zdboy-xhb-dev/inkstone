@@ -10,8 +10,7 @@
 
 <p align="center">
   <strong>墨页，一款轻快的 Markdown 阅读器。</strong><br>
-  启动快，读得舒服。<br>
-  从项目文档到个人笔记，离线也能读写。
+  启动快，读得舒服。
 </p>
 
 <p align="center">

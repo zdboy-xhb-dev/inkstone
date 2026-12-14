@@ -10,8 +10,7 @@
 
 <p align="center">
   <strong>A lightweight Markdown reader for Windows.</strong><br>
-  Quick to start, comfortable to read.<br>
-  Read and edit project docs and personal notes, even offline.
+  Quick to start, comfortable to read.
 </p>
 
 <p align="center">
