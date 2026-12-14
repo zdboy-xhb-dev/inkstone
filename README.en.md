@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="#run-from-source"><strong>Run from source</strong></a> · <a href="USAGE.md">User guide (Chinese)</a> · <a href="https://github.com/zdboy-xhb-dev/inkstone/releases">Releases</a>
+  <a href="https://zdboy-xhb-dev.github.io/inkstone/">Website</a> · <a href="https://github.com/zdboy-xhb-dev/inkstone/releases/download/v0.3.8/Inkstone_0.3.8_x64-setup.exe"><strong>Download for Windows</strong></a> · <a href="https://github.com/zdboy-xhb-dev/inkstone/releases/download/v0.3.8/Inkstone_0.3.8_x64-portable.zip">Portable ZIP</a> · <a href="USAGE.md">User guide (Chinese)</a> · <a href="https://github.com/zdboy-xhb-dev/inkstone/releases">Releases</a>
 </p>
 
 ## Read and edit Markdown in one place
@@ -41,8 +41,8 @@ Reopen a TXT file to pick up where you left off.
 
 | Windows x64 | Which one should I choose? |
 | --- | --- |
-| Installer (EXE) | Recommended for first-time users. Installs for your Windows account and downloads WebView2 if needed. |
-| Portable ZIP | If you already have WebView2, extract the entire archive and run `Inkstone-win32-x64/Inkstone.exe`. |
+| [Installer (EXE)](https://github.com/zdboy-xhb-dev/inkstone/releases/download/v0.3.8/Inkstone_0.3.8_x64-setup.exe) | Recommended for first-time users. Installs for your Windows account and downloads WebView2 if needed. |
+| [Portable ZIP](https://github.com/zdboy-xhb-dev/inkstone/releases/download/v0.3.8/Inkstone_0.3.8_x64-portable.zip) | If you already have WebView2, extract the entire archive and run `Inkstone-win32-x64/Inkstone.exe`. |
 
 Both editions require [Microsoft Edge WebView2](https://developer.microsoft.com/en-us/microsoft-edge/webview2/#download-section). Preferences, reading positions, and drafts stay in your Windows user profile when you move the portable folder.
 
@@ -51,7 +51,7 @@ Inkstone can follow your system language. To switch from Chinese to English, pre
 <details>
 <summary>How do I verify my download?</summary>
 
-Check the [releases page](https://github.com/zdboy-xhb-dev/inkstone/releases) for published builds and checksums. Local builds are unsigned by default. Do not run a file if its source is unclear or its hash differs.
+The Windows binaries for 0.3.8 are unsigned. Compare the SHA-256 hash with the [published checksums](https://github.com/zdboy-xhb-dev/inkstone/releases/download/v0.3.8/SHA256SUMS.txt). Do not run a file if its source is unclear or its hash differs.
 
 ```powershell
 Get-FileHash .\Inkstone_0.3.8_x64-setup.exe -Algorithm SHA256

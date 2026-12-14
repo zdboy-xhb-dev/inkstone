@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="#从源码运行"><strong>从源码运行</strong></a> · <a href="USAGE.md">使用手册</a> · <a href="https://github.com/zdboy-xhb-dev/inkstone/releases">发布记录</a>
+  <a href="https://zdboy-xhb-dev.github.io/inkstone/">官网</a> · <a href="https://github.com/zdboy-xhb-dev/inkstone/releases/download/v0.3.8/Inkstone_0.3.8_x64-setup.exe"><strong>下载 Windows 版</strong></a> · <a href="https://github.com/zdboy-xhb-dev/inkstone/releases/download/v0.3.8/Inkstone_0.3.8_x64-portable.zip">便携版 ZIP</a> · <a href="USAGE.md">使用手册</a> · <a href="https://github.com/zdboy-xhb-dev/inkstone/releases">发布记录</a>
 </p>
 
 ## 打开 Markdown，直接读，也能改
@@ -41,8 +41,8 @@
 
 | Windows x64 | 怎么选 |
 | --- | --- |
-| 安装版 EXE | 第一次使用推荐。为当前用户安装，自动检测 WebView2，缺少时联网下载安装。 |
-| 便携版 ZIP | 已有 WebView2，想免安装使用。完整解压后，双击 `Inkstone-win32-x64/Inkstone.exe`。 |
+| [安装版 EXE](https://github.com/zdboy-xhb-dev/inkstone/releases/download/v0.3.8/Inkstone_0.3.8_x64-setup.exe) | 第一次使用推荐。为当前用户安装，自动检测 WebView2，缺少时联网下载安装。 |
+| [便携版 ZIP](https://github.com/zdboy-xhb-dev/inkstone/releases/download/v0.3.8/Inkstone_0.3.8_x64-portable.zip) | 已有 WebView2，想免安装使用。完整解压后，双击 `Inkstone-win32-x64/Inkstone.exe`。 |
 
 两版都需要 [Microsoft Edge WebView2](https://developer.microsoft.com/zh-cn/microsoft-edge/webview2/#download-section)。偏好、阅读进度和草稿保存在当前 Windows 用户目录，复制便携文件夹不会把它们一起带走。
 
@@ -51,7 +51,7 @@
 <details>
 <summary>如何核对下载文件？</summary>
 
-从[发布页](https://github.com/zdboy-xhb-dev/inkstone/releases)获取已发布的版本和校验信息。自行构建的安装程序默认未签名。来源不明或摘要不符时，请勿运行。
+0.3.8 的 Windows 程序未签名。请将下载文件的 SHA-256 与[校验清单](https://github.com/zdboy-xhb-dev/inkstone/releases/download/v0.3.8/SHA256SUMS.txt)中对应的值比较。来源不明或摘要不符时，请勿运行。
 
 ```powershell
 Get-FileHash .\Inkstone_0.3.8_x64-setup.exe -Algorithm SHA256

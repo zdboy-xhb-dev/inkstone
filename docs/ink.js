@@ -1,20 +1,6 @@
 'use strict';
 
 const $ = selector => document.querySelector(selector);
-const site = location.hostname.match(/^([a-z\d-]+)\.github\.io$/i);
-const project = location.pathname.split('/').filter(Boolean)[0];
-if (site && /^[\w.-]+$/.test(project) && project !== 'index.html') {
-  const repo = `https://github.com/${site[1]}/${project}`;
-  const source = $('[data-project]');
-  source.removeAttribute('download');
-  source.href = repo;
-  source.querySelector('span').textContent = 'GitHub';
-  $('[data-notice]').href = `${repo}/blob/main/INSTALLER-NOTICES.txt`;
-  $('[data-license]').href = `${repo}/blob/main/LICENSE`;
-  $('[data-github]').href = repo;
-  $('[data-github]').hidden = false;
-}
-
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const motion = $('#motion');
 const animate = () => motion.getAttribute('aria-pressed') !== 'true' && !reduced.matches;
