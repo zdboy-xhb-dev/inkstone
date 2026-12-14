@@ -16,7 +16,6 @@
 
 <p align="center">
   <a href="https://github.com/zdboy-xhb-dev/inkstone/releases/latest"><img alt="最新版本" src="https://img.shields.io/github/v/release/zdboy-xhb-dev/inkstone?label=release&amp;color=107c70"></a>
-  <a href="https://github.com/zdboy-xhb-dev/inkstone/stargazers"><img alt="GitHub Stars" src="https://img.shields.io/github/stars/zdboy-xhb-dev/inkstone?label=stars&amp;color=30363d&amp;style=flat"></a>
   <a href="./LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-30363d"></a>
   <br>
   <a href="https://github.com/zdboy-xhb-dev/inkstone/releases/download/v0.3.8/Inkstone_0.3.8_x64-setup.exe"><img alt="下载 Windows x64 安装版" src="https://img.shields.io/badge/Windows%20x64-Installer-0078d4"></a>
