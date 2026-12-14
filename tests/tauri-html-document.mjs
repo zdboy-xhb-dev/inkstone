@@ -1,0 +1,77 @@
+// Run with a Windows Tauri executable built with custom-protocol,qa.
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { openQaWindow, until } from './tauri-qa-session.mjs';
+
+const root = await fs.mkdtemp(path.join(os.tmpdir(), 'inkstone-html-'));
+const workspace = path.join(root, '网页 文稿');
+const profile = path.join(root, '用户');
+const assets = path.join(workspace, '素材');
+await Promise.all([fs.mkdir(assets, { recursive: true }), fs.mkdir(profile)]);
+await fs.copyFile(new URL('../assets/inkstone.png', import.meta.url), path.join(assets, '墨页.png'));
+const input = path.join(workspace, '首页.HTML');
+const copy = path.join(workspace, '网页副本.htm');
+const pdf = path.join(root, '离线页面.pdf');
+const md = path.join(workspace, '写作.md');
+const source = '<!doctype html>\r\n<html lang="zh-CN"><head><title>样本</title></head>\n<body><!-- 修订说明 -->\r\n<h1>旅行手记</h1><table><tr><td>北京</td></tr></table>\n<img src="素材/墨页.png" alt="墨页图标"></body></html>\r\n';
+const content = text => Buffer.from('\uFEFF' + text, 'utf8');
+const modified = source.replace('北京', '杭州');
+await Promise.all([fs.writeFile(input, content(source)), fs.writeFile(md, '# 写作\n\n正文\n')]);
+const app = await openQaWindow(process.argv[2], { root, profile, workspace, args: [input] });
+const { page, menu, answer } = app;
+const sourceBox = page.getByRole('textbox', { name: 'HTML 源码' });
+const preview = page.frameLocator('.html-document-preview iframe');
+const waitSaved = () => page.locator('.document-state').filter({ hasText: '所有更改已保存' }).waitFor();
+const errors = [];
+page.on('pageerror', error => errors.push(error.message));
+try {
+  await sourceBox.waitFor();
+  await preview.getByRole('cell', { name: '北京' }).waitFor();
+  const image = preview.getByAltText('墨页图标');
+  await until(async () => image.evaluate(img => img.complete && img.naturalWidth > 0), '本地相对配图没有载入');
+  assert.equal(await page.locator('.html-document-preview iframe').getAttribute('sandbox'), '');
+  await menu('save');
+  await waitSaved();
+  assert.deepEqual(await fs.readFile(input), content(source));
+  await page.getByRole('button', { name: '网页预览' }).click();
+  assert.equal(await page.locator('.html-document-preview').count(), 0);
+  await menu('source');
+  await preview.getByRole('heading', { name: '旅行手记' }).waitFor();
+
+  await sourceBox.fill((await sourceBox.inputValue()).replace('北京', '杭州'));
+  await preview.getByRole('cell', { name: '杭州' }).waitFor();
+  await menu('save');
+  await until(async () => (await fs.readFile(input)).equals(content(modified)), '保存应只替换指定文字并保留 BOM 与混合换行');
+  await waitSaved();
+  await answer({ kind: 'save', path: copy });
+  await menu('save-as');
+  await page.locator('.current-file-name').filter({ hasText: '网页副本.htm' }).waitFor();
+  assert.deepEqual(await fs.readFile(copy), content(modified));
+  await page.locator('[data-file-scope="workspace"]').click();
+  const files = page.getByRole('navigation', { name: '文稿列表' });
+  await files.getByTitle(path.basename(md), { exact: true }).click();
+  await page.locator('.tiptap h1').filter({ hasText: '写作' }).waitFor();
+  await files.getByTitle(path.basename(input), { exact: true }).click();
+  await page.locator('.current-file-name').filter({ hasText: path.basename(input) }).waitFor();
+  await preview.getByRole('cell', { name: '杭州' }).waitFor();
+  await answer({ kind: 'open', path: copy });
+  await menu('open');
+  await preview.getByRole('cell', { name: '杭州' }).waitFor();
+  await answer({ kind: 'export-pdf', path: pdf });
+  await menu('export-pdf');
+  await page.getByRole('status').filter({ hasText: '已导出 PDF' }).waitFor({ timeout: 60000 });
+  await until(async () => (await fs.stat(pdf).catch(() => null))?.size > 0, 'HTML 文稿未导出 PDF', 60000);
+  const text = execFileSync('pdftotext', ['-enc', 'UTF-8', pdf, '-'], { encoding: 'utf8', windowsHide: true });
+  assert.match(text, /旅行手记/);
+  assert.match(text, /杭州/);
+  assert.doesNotMatch(text, /<!doctype|<table>/i);
+  assert.deepEqual(errors, []);
+  await waitSaved();
+  await app.close();
+  console.log('PASS HTML/HTM 外部打开、文件树、对话框、源码编辑、静态预览与本地配图、BOM/混合换行保真、另存与重开、实际 PDF 内容、切回 Markdown。', root);
+} finally {
+  await app.stop();
+}

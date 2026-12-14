@@ -1,0 +1,114 @@
+.document-transition-anchor {
+  position: relative;
+}
+
+/* Immediate receipt on the control that was activated. This is deliberately
+   visual-only: the role="status" badge below remains the single announcement. */
+/* Override the generic button fade. The first committed pending frame must
+   already have its receipt color, even if Chromium deferred style resolution. */
+.file-tree .file-row.is-open-pending,
+.open-button.is-open-pending {
+  transition: none;
+}
+
+.file-tree .file-row.is-open-pending {
+  background: var(--selected);
+  color: var(--accent);
+}
+
+.file-tree .file-row.is-open-pending > svg {
+  color: var(--accent);
+}
+
+.file-tree .file-row.is-open-pending::after {
+  content: '';
+  box-sizing: border-box;
+  flex: 0 0 7px;
+  inline-size: 7px;
+  block-size: 7px;
+  margin-inline-start: auto;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.open-button {
+  position: relative;
+}
+
+.open-button.is-open-pending {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.open-button.is-open-pending:disabled {
+  opacity: 1;
+}
+
+.open-button.is-open-pending::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 5px;
+  inset-inline-end: 5px;
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.document-transition {
+  position: absolute;
+  z-index: 2;
+  inset-inline-end: 12px;
+  inset-block-end: 12px;
+  max-inline-size: calc(100% - 24px);
+  pointer-events: none;
+}
+
+.startup-body-pending .document-transition {
+  inset: 0;
+  max-inline-size: none;
+  display: grid;
+  place-items: center;
+}
+
+.startup-body-pending .document-scroll,
+.startup-body-pending .status-bar > div,
+.startup-body-pending .empty-workspace {
+  visibility: hidden;
+}
+
+.document-transition__badge {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 9px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.document-transition__indicator {
+  box-sizing: border-box;
+  flex: 0 0 11px;
+  block-size: 11px;
+  border: 2px solid var(--border);
+  border-block-start-color: var(--accent);
+  border-radius: 50%;
+  animation: document-transition-spin 850ms linear infinite;
+}
+
+@keyframes document-transition-spin {
+  to { transform: rotate(1turn); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .document-transition__indicator {
+    border-color: var(--accent);
+    animation: none;
+  }
+}

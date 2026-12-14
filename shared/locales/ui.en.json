@@ -1,0 +1,424 @@
+{
+  "settings": {
+    "title": "Preferences",
+    "close": "Close preferences",
+    "closeHint": "Close preferences · Esc",
+    "navigation": "Settings navigation",
+    "sectionsLabel": "Preference sections",
+    "sectionAria": "{section} settings",
+    "section": {
+      "files": "Files",
+      "editor": "Editor",
+      "images": "Images",
+      "markdown": "Markdown",
+      "export": "Export",
+      "appearance": "Appearance",
+      "general": "General"
+    },
+    "group": {
+      "save": "Saving documents",
+      "browse": "Opening and browsing",
+      "reading": "Reading and navigation",
+      "writing": "Writing",
+      "input": "Smart input",
+      "source": "Source mode",
+      "copy": "Copy and cut",
+      "insert": "Insertion and storage",
+      "syntax": "Syntax extensions",
+      "output": "Markdown output",
+      "pdf": "PDF page",
+      "content": "Content and output",
+      "theme": "Theme and body text",
+      "code": "Code display",
+      "details": "Text details",
+      "interface": "Interface and statistics",
+      "window": "Window",
+      "language": "Language"
+    },
+    "search": {
+      "label": "Search settings",
+      "placeholder": "Search settings…",
+      "clear": "Clear the settings search",
+      "clearHint": "Clear search",
+      "heading": "Search settings",
+      "summaryOne": "“{query}” · {count} matching setting",
+      "summaryMany": "“{query}” · {count} matching settings",
+      "sectionCountOne": "{count} item",
+      "sectionCountMany": "{count} items",
+      "emptyTitle": "No matching settings",
+      "emptyBody": "Try “save”, “font”, “image”, or another keyword.",
+      "emptyAction": "Clear the search and show all sections"
+    },
+    "saveError": {
+      "title": "Settings could not be saved",
+      "body": "Try your last change again. The current settings have not been written to this computer."
+    },
+    "footer": {
+      "reset": "Restore defaults",
+      "saving": "Saving settings…",
+      "error": "Save failed — see the message",
+      "saved": "Saved automatically to this computer",
+      "done": "Done",
+      "esc": "Esc"
+    },
+    "error": {
+      "integer": "Enter a whole number from {min} to {max}{unit}.",
+      "number": "Enter a number from {min} to {max}{unit}.",
+      "folderEmpty": "Enter an asset folder relative to the document.",
+      "folderRelative": "Use a relative folder such as assets/images. External paths are not supported.",
+      "folderSegments": "The folder cannot contain parent paths, empty names, or Windows reserved names."
+    },
+    "unit": {
+      "seconds": "s",
+      "px": "px",
+      "pxPerStep": "px/press",
+      "times": "×",
+      "words": "words",
+      "millimeters": "mm",
+      "points": "pt"
+    },
+    "note": {
+      "images": "Images are processed on this computer. This version has no image hosting, automatic remote image downloads, or online accounts.",
+      "markdown": "Switch to source mode to view and edit math formulas, Mermaid diagrams, footnotes, and raw HTML directly.",
+      "general": "This version has no automatic updates, usage statistics, or online accounts. All preferences are stored on this computer; no sign-in is required."
+    },
+    "field": {
+      "autoSave": {
+        "label": "Autosave",
+        "detail": "Saves changes to the current file after you stop typing. Untitled documents still need a save location."
+      },
+      "autoSaveDelay": {
+        "label": "Autosave delay",
+        "detail": "Counted from your last edit."
+      },
+      "saveOnSwitch": {
+        "label": "Save when switching documents",
+        "detail": "Saves changes before switching files or workspaces; if saving fails, you stay in the current document."
+      },
+      "lineEnding": {
+        "label": "Line endings when saving",
+        "detail": "“Preserve” keeps the document’s existing line-ending style."
+      },
+      "restoreLastFile": {
+        "label": "Reopen the last document",
+        "detail": "Restores the last workspace and document when Inkstone starts."
+      },
+      "rememberRecent": {
+        "label": "Remember recently opened files",
+        "detail": "Keeps local file history under “Open Recent” in the File menu."
+      },
+      "showHiddenFiles": {
+        "label": "Show hidden files",
+        "detail": "Shows files and folders whose names begin with a dot in the workspace."
+      },
+      "arrowScrollStep": {
+        "label": "Arrow-key scroll speed",
+        "detail": "In TXT reading, ↑ ↓ scroll by the set distance and ← → turn by one viewport."
+      },
+      "typewriter": {
+        "label": "Typewriter mode",
+        "detail": "Keeps the current paragraph centered in the editor while typing."
+      },
+      "spellcheck": {
+        "label": "Spell check",
+        "detail": "Uses the system spell checker; available languages depend on the system."
+      },
+      "markdownShortcuts": {
+        "label": "Markdown input shortcuts",
+        "detail": "Type #, >, or a list marker followed by Space to format directly."
+      },
+      "pasteMarkdown": {
+        "label": "Parse Markdown on paste",
+        "detail": "Converts pasted Markdown text into formatted content in rich-text mode."
+      },
+      "autoPairBrackets": {
+        "label": "Auto-pair brackets",
+        "detail": "Inserts the matching closing bracket when you type an opening bracket."
+      },
+      "autoPairQuotes": {
+        "label": "Auto-pair quotes",
+        "detail": "Inserts a closing quote when you type a quote."
+      },
+      "smartPunctuation": {
+        "label": "Smart punctuation",
+        "detail": "Converts common straight quotes and hyphens to typographic punctuation in rich-text mode."
+      },
+      "sourceLineNumbers": {
+        "label": "Show source line numbers",
+        "detail": "Shows line numbers to the left of the source editor."
+      },
+      "sourceWordWrap": {
+        "label": "Wrap source lines",
+        "detail": "Wraps long lines at the editor width without changing line breaks in the document."
+      },
+      "sourceFontSize": {
+        "label": "Source font size",
+        "detail": "Changes text size in source mode only."
+      },
+      "tabSize": {
+        "label": "Tab width",
+        "detail": "Number of spaces inserted when you press Tab in source mode."
+      },
+      "copyMarkdownByDefault": {
+        "label": "Copy as Markdown by default",
+        "detail": "Regular copy commands copy selected formatted content as Markdown source."
+      },
+      "lineWiseCopyCut": {
+        "label": "Copy or cut the line when nothing is selected",
+        "detail": "In source mode, copy or cut the line at the caret when there is no selection."
+      },
+      "imageInsertAction": {
+        "label": "When inserting a local image",
+        "detail": "Embedding keeps images inside the document; copying to an asset folder keeps Markdown files lightweight."
+      },
+      "imageFolder": {
+        "label": "Asset folder",
+        "detail": "Relative to the document’s folder, for example assets or assets/images."
+      },
+      "preferRelativeImages": {
+        "label": "Prefer relative paths",
+        "detail": "Images copied to the asset folder are referenced by paths relative to the document."
+      },
+      "highlightEnabled": {
+        "label": "Highlight marks",
+        "detail": "Supports typing and formatting ==highlighted text==."
+      },
+      "superscriptEnabled": {
+        "label": "Superscript",
+        "detail": "Supports typing and formatting ^superscript^."
+      },
+      "subscriptEnabled": {
+        "label": "Subscript",
+        "detail": "Supports typing and formatting ~subscript~."
+      },
+      "markdownBullet": {
+        "label": "Bullet marker",
+        "detail": "Uses this marker for bullet lists when generating Markdown."
+      },
+      "exportPageSize": {
+        "label": "Page size",
+        "detail": "Page size used for PDF export."
+      },
+      "exportLandscape": {
+        "label": "Landscape pages",
+        "detail": "Uses landscape pages to give wide tables and code more room."
+      },
+      "exportMargin": {
+        "label": "Page margins",
+        "detail": "Uses the same margin on all four sides."
+      },
+      "exportFontSize": {
+        "label": "Body font size",
+        "detail": "Body size in exported files, independent of the editor font size."
+      },
+      "exportPrintBackground": {
+        "label": "Print background colors",
+        "detail": "Keeps background colors for code blocks, table headers, and similar content in PDFs."
+      },
+      "exportIncludeTitle": {
+        "label": "Add the document name before the content",
+        "detail": "Uses the file name as the exported document’s title; turn this off if the document already has a title."
+      },
+      "exportOpenAfter": {
+        "label": "Open the file after export",
+        "detail": "Opens the exported file with the system default app when finished."
+      },
+      "theme": {
+        "label": "Theme",
+        "detail": "Inkstone’s own theme styles apply to the editor immediately."
+      },
+      "fontFamily": {
+        "label": "Body font",
+        "detail": "Uses fonts installed on this computer; no external fonts are downloaded."
+      },
+      "fontSize": {
+        "label": "Body font size",
+        "detail": "Adjusts body text size in rich-text mode."
+      },
+      "lineHeight": {
+        "label": "Line height",
+        "detail": "Line spacing as a multiple of the body font size."
+      },
+      "contentWidth": {
+        "label": "Maximum text width",
+        "detail": "Limits line length on wide screens; narrow windows adapt automatically."
+      },
+      "codeFontFamily": {
+        "label": "Code font",
+        "detail": "Used for code blocks and source mode; falls back to a system monospace font."
+      },
+      "codeFontSize": {
+        "label": "Code block font size",
+        "detail": "Adjusts code block text size in rich-text mode."
+      },
+      "underlineLinks": {
+        "label": "Underline links",
+        "detail": "Underlines links in the text for easier recognition."
+      },
+      "headingAutoNumber": {
+        "label": "Automatic heading numbers",
+        "detail": "Shows hierarchical numbers on headings in rich-text mode without changing the Markdown source."
+      },
+      "showToolbar": {
+        "label": "Show the format toolbar",
+        "detail": "Shows heading, list, and other formatting buttons above the document."
+      },
+      "showOutline": {
+        "label": "Show the page outline",
+        "detail": "Shows the document outline on the right in wide windows."
+      },
+      "showStatusBar": {
+        "label": "Show the status bar",
+        "detail": "Shows save status, encoding, and edit mode at the bottom of the window."
+      },
+      "showWordCount": {
+        "label": "Show word count",
+        "detail": "Shows character and word counts in the status bar."
+      },
+      "wordsPerMinute": {
+        "label": "Reading speed (words per minute)",
+        "detail": "Used to estimate reading time in the outline."
+      },
+      "uiLanguage": {
+        "label": "Interface language",
+        "detail": "Applies to the interface and menus immediately; Follow System uses your system language."
+      },
+      "autoHideMenuBar": {
+        "label": "Auto-hide the menu bar",
+        "detail": "Press Alt to show the menu when needed; turn this off to always show the menu bar."
+      },
+      "alwaysOnTop": {
+        "label": "Keep the window on top",
+        "detail": "Keeps the Inkstone window above other regular windows."
+      }
+    },
+    "option": {
+      "lineEnding": {
+        "preserve": "Preserve",
+        "lf": "LF · Unix",
+        "crlf": "CRLF · Windows"
+      },
+      "tabSize": {
+        "2": "2 spaces",
+        "4": "4 spaces",
+        "8": "8 spaces"
+      },
+      "imageInsertAction": {
+        "embed": "Embed in the document · Data URI",
+        "copy": "Copy to an asset folder beside the document"
+      },
+      "markdownBullet": {
+        "-": "Hyphen  -",
+        "*": "Asterisk  *",
+        "+": "Plus  +"
+      },
+      "exportPageSize": {
+        "A4": "A4 · 210 × 297 mm",
+        "A5": "A5 · 148 × 210 mm",
+        "Letter": "Letter · 216 × 279 mm"
+      },
+      "fontFamily": {
+        "serif": "Serif · Book-like",
+        "sans": "Sans serif · Clean and simple",
+        "system": "System default font"
+      },
+      "codeFontFamily": {
+        "Cascadia Code": "Cascadia Code",
+        "Consolas": "Consolas",
+        "Courier New": "Courier New"
+      }
+    },
+    "language": {
+      "group": "Language",
+      "current": "Current interface language: {language}"
+    }
+  },
+  "themes": {
+    "paper": "Inkstone · Paper",
+    "github": "Github",
+    "newsprint": "Newsprint",
+    "night": "Night",
+    "pixyll": "Pixyll",
+    "whitey": "Whitey",
+    "system": "Use system theme"
+  },
+  "languages": {
+    "system": "Follow system",
+    "zh-CN": "简体中文",
+    "en": "English"
+  },
+  "editor": {
+    "toolbar": "Document formatting",
+    "heading1": "Heading 1",
+    "heading2": "Heading 2",
+    "bold": "Bold · Ctrl+B",
+    "italic": "Italic · Ctrl+I",
+    "strike": "Strikethrough",
+    "bulletList": "Bullet list",
+    "orderedList": "Numbered list",
+    "taskList": "Task list",
+    "quote": "Blockquote",
+    "codeBlock": "Code block",
+    "link": "Insert link",
+    "image": "Insert image",
+    "imagePreview": {
+      "alt": "Document image",
+      "decoding": "The image could not be decoded. Choose a valid image file.",
+      "remote": "Remote images are disabled. Use Insert Image to add a local copy to the document.",
+      "loading": "Loading image…",
+      "missing": "Image unavailable: {name}",
+      "unreadable": "The image could not be read. Check that the file is still in its original location."
+    },
+    "table": {
+      "menu": "Table actions",
+      "insert": "Insert 3 × 3 table",
+      "rowAfter": "Add row below",
+      "columnAfter": "Add column to the right",
+      "deleteRow": "Delete the current row",
+      "deleteColumn": "Delete the current column",
+      "deleteTable": "Delete the table"
+    },
+    "undo": "Undo · Ctrl+Z",
+    "redo": "Redo · Ctrl+Shift+Z",
+    "sourceNote": "TXT source · All text preserved",
+    "markdownNote": "Markdown source · All syntax preserved",
+    "sourceLargeNote": "Line numbers are hidden for long documents to keep editing smooth.",
+    "label": {
+      "reading": "TXT reading area",
+      "plain": "Plain text editor",
+      "markdown": "Markdown source"
+    }
+  },
+  "paged": {
+    "navigation": "Long-text pagination",
+    "first": "Start",
+    "previous": "Previous section",
+    "next": "Next section",
+    "last": "End",
+    "rangeTitle": "Select all and undo apply to the current section",
+    "range": "{start}–{end} / {total} characters",
+    "help": " · Select all and undo apply to the current section"
+  },
+  "encoding": {
+    "trigger": "Text encoding {current}",
+    "triggerGuessed": "Text encoding {current} (guessed)",
+    "title": "Show text encoding options",
+    "guessed": "Guessed",
+    "options": "Text encoding options",
+    "guessedNote": "The encoding was detected automatically. If text looks wrong, choose an encoding and reopen the file.",
+    "select": "Choose text encoding",
+    "reopen": "Reopen with this encoding",
+    "saveAs": "Save as this encoding…"
+  },
+  "outline": {
+    "navigation": "Section navigation"
+  },
+  "documents": {
+    "xmind": {
+      "loading": "Reading the XMind document…",
+      "canvas": "Canvas",
+      "import": "Import Markdown",
+      "exportMissing": "There is no XMind document to export."
+    }
+  }
+}

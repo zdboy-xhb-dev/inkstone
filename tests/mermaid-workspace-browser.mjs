@@ -1,0 +1,233 @@
+import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
+import { mkdtemp, rm } from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright';
+import { build, preview } from 'vite';
+import { mermaidFixtures } from './mermaid-fixtures.mjs';
+
+const root = fileURLToPath(new URL('..', import.meta.url));
+const output = await mkdtemp(path.join(os.tmpdir(), 'inkstone-mermaid-workspace-'));
+const entry = 'tests/mermaid-workspace-browser.html';
+const csp = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self'; base-uri 'none'; frame-src 'none'; object-src 'none'";
+const chain = direction => 'flowchart ' + direction + '\n' + Array.from({ length: 18 }, (_, index) => `A${index}[文稿 ${index}] --> A${index + 1}[流程 ${index + 1}]`).join('\n');
+const fixture = name => mermaidFixtures.find(fixture => fixture.name === name).source;
+let browser, service;
+try {
+  const vite = { root, configFile: false, logLevel: 'error', build: { outDir: output, emptyOutDir: true, rollupOptions: { input: path.join(root, entry) } } };
+  await build(vite);
+  service = await preview({ ...vite, preview: { host: '127.0.0.1', port: 0, headers: { 'Content-Security-Policy': csp } } });
+  const base = `http://127.0.0.1:${service.httpServer.address().port}`;
+  const executablePath = process.env.INKSTONE_TEST_CHROMIUM;
+  browser = await chromium.launch(executablePath ? { executablePath } : process.platform === 'win32' && !existsSync(chromium.executablePath()) ? { channel: 'msedge' } : {});
+  const context = await browser.newContext({ deviceScaleFactor: 2, viewport: { width: 1050, height: 690 } });
+  const network = [];
+  await context.route('**/*', route => {
+    const url = route.request().url();
+    if (url.startsWith(`${base}/`)) return route.continue();
+    network.push(url);
+    return route.abort();
+  });
+  const page = await context.newPage();
+  const pageErrors = [];
+  page.on('pageerror', error => pageErrors.push(error.message));
+  await page.goto(`${base}/${entry}`);
+  await page.waitForFunction(() => window.mermaidTest);
+  const workspace = page.locator('.mermaid-workspace');
+  const sourcePane = page.locator('.mermaid-workspace__source');
+  const previewPane = page.locator('.mermaid-workspace__preview');
+  const source = page.getByRole('textbox', { name: 'Plain-text editor' });
+  const canvas = page.locator('.mermaid-preview__canvas');
+  const image = canvas.locator('img');
+  const status = page.getByRole('status');
+  const button = name => page.getByRole('button', { name, exact: true });
+  const input = text => page.evaluate(text => window.mermaidTest.setSource(text), text);
+  const inspectImage = () => image.evaluate(img => {
+    const source = img.getAttribute('src');
+    const svg = new TextDecoder().decode(Uint8Array.from(atob(source.split(',')[1]), char => char.charCodeAt(0)));
+    const root = new DOMParser().parseFromString(svg, 'image/svg+xml').documentElement;
+    const box = root.getAttribute('viewBox').trim().split(/[\s,]+/).map(Number);
+    return { source, svg, box, text: root.textContent, style: root.getAttribute('style'), foreignObjects: root.querySelectorAll('foreignObject').length, diagram: root.getAttribute('aria-roledescription') };
+  });
+  const dimensions = () => canvas.evaluate(el => {
+    const box = el.querySelector('img').getBoundingClientRect();
+    return { width: box.width, height: box.height, clientWidth: el.clientWidth, clientHeight: el.clientHeight, scrollWidth: el.scrollWidth, scrollHeight: el.scrollHeight };
+  });
+  const waitForFit = () => page.waitForFunction(() => {
+    const canvas = document.querySelector('.mermaid-preview__canvas');
+    const box = canvas.querySelector('img')?.getBoundingClientRect();
+    return box && box.width <= canvas.clientWidth + 1 && box.height <= canvas.clientHeight + 1;
+  });
+  const ready = () => page.waitForFunction(() => document.querySelector('.mermaid-preview__canvas img') && !document.querySelector('.mermaid-preview__status')?.textContent);
+
+  assert.match(await status.textContent(), /Enter Mermaid source/);
+  const original = '\ufeff' + chain('LR').replaceAll('\n', '\r\n') + '\r\n' + `%% ${'说明'.repeat(55)}\r\n`.repeat(24);
+  await input(original);
+  await ready();
+  await waitForFit();
+  assert.equal(await page.evaluate(() => devicePixelRatio), 2);
+  assert.equal(await canvas.getAttribute('aria-label'), 'Mermaid diagram preview');
+  assert.equal(await page.locator('.independent-diagram img').count(), 1);
+  assert.ok((await sourcePane.boundingBox()).x < (await previewPane.boundingBox()).x);
+  const wide = await inspectImage();
+  assert.match(wide.source, /^data:image\/svg\+xml;base64,/);
+  assert.match(wide.text, /文稿 0/);
+  const fitted = await dimensions();
+  await button('Actual size').click();
+  const actual = await dimensions();
+  assert.equal(actual.width, Math.ceil(wide.box[2]));
+  assert.equal(actual.height, Math.ceil(wide.box[3]));
+  assert.ok(actual.scrollWidth > actual.clientWidth && actual.width > fitted.width);
+  await canvas.evaluate(el => { el.scrollLeft = 100; });
+  await canvas.press('ArrowRight');
+  assert.equal(await canvas.evaluate(el => el.scrollLeft), 148);
+  assert.deepEqual(await page.evaluate(() => window.mermaidTest.outsideArrows), []);
+  const canvasBox = await canvas.boundingBox();
+  await page.mouse.move(canvasBox.x + 150, canvasBox.y + 80);
+  await page.mouse.down();
+  await page.mouse.move(canvasBox.x + 100, canvasBox.y + 80);
+  await page.mouse.up();
+  assert.equal(await canvas.evaluate(el => el.scrollLeft), 198);
+  await canvas.press('=');
+  assert.ok((await dimensions()).width > actual.width);
+  await canvas.press('0');
+  await waitForFit();
+  assert.equal(await button('Fit canvas').getAttribute('aria-pressed'), 'true');
+
+  await source.evaluate(el => { el.focus(); el.setSelectionRange(12, 21); el.scrollTop = 80; el.scrollLeft = 25; });
+  const sourceState = await source.evaluate(el => ({ top: el.scrollTop, left: el.scrollLeft, from: el.selectionStart, to: el.selectionEnd }));
+  assert.ok(sourceState.top > 0);
+  const textarea = await source.elementHandle();
+  await button('Preview').evaluate(el => el.click());
+  assert.equal(await sourcePane.getAttribute('hidden'), '');
+  assert.equal(await canvas.evaluate(el => el === document.activeElement), true);
+  await page.evaluate(() => window.mermaidTest.locate(12, 21));
+  assert.equal(await workspace.getAttribute('data-view'), 'split');
+  assert.equal(await page.locator('#root').getAttribute('data-located'), 'true');
+  assert.equal(await source.evaluate((el, old) => el === old, textarea), true);
+  assert.deepEqual(await source.evaluate(el => ({ top: el.scrollTop, left: el.scrollLeft, from: el.selectionStart, to: el.selectionEnd })), sourceState);
+  await source.press('ArrowRight');
+  assert.deepEqual(await page.evaluate(() => window.mermaidTest.outsideArrows), ['ArrowRight']);
+  await source.press('Control+s');
+  assert.equal(await page.evaluate(() => window.mermaidTest.saves.length), 1);
+  assert.ok(await page.evaluate(expected => window.mermaidTest.saves[0] === expected, original), 'View changes preserve the original source bytes');
+  await source.press('End');
+  await source.press('Space');
+  await source.press('Control+s');
+  const edited = original.replace('A1[流程 1]\r\n', 'A1[流程 1] \r\n');
+  assert.equal(await page.evaluate(() => window.mermaidTest.saves.length), 2);
+  assert.ok(await page.evaluate(expected => window.mermaidTest.saves[1] === expected, edited), 'Save includes the typed space and preserves BOM and CRLF');
+  await ready();
+
+  await page.setViewportSize({ width: 540, height: 620 });
+  await page.waitForFunction(() => document.querySelector('.mermaid-workspace__source').getBoundingClientRect().bottom <= document.querySelector('.mermaid-workspace__preview').getBoundingClientRect().top);
+  assert.equal(Math.round((await sourcePane.boundingBox()).width), Math.round((await workspace.boundingBox()).width));
+  assert.ok((await sourcePane.boundingBox()).height > 150);
+  await input(chain('TD'));
+  await ready();
+  await waitForFit();
+  const tallFit = await dimensions();
+  await button('Actual size').click();
+  const tall = await dimensions();
+  assert.ok(tall.scrollHeight > tall.clientHeight && tall.height > tallFit.height);
+  await canvas.evaluate(el => { el.scrollTop = 100; });
+  await canvas.press('ArrowDown');
+  assert.equal(await canvas.evaluate(el => el.scrollTop), 148);
+  await button('Source').evaluate(el => el.click());
+  assert.equal(await previewPane.getAttribute('hidden'), '');
+  assert.equal(await source.evaluate(el => el === document.activeElement), true);
+  await button('Split').click();
+  assert.equal(await previewPane.getAttribute('hidden'), null);
+  assert.equal(await canvas.evaluate(el => el.scrollTop), 148);
+  console.log('PASS layout, CSS-pixel size, horizontal/vertical pan, focus, caret/scroll, and source save snapshot at DPR 2');
+
+  // Hold a decoded candidate at the commit boundary while introducing newer edits.
+  const holdDecode = () => page.evaluate(() => {
+    const decode = HTMLImageElement.prototype.decode;
+    window.heldDecode = false;
+    HTMLImageElement.prototype.decode = async function () {
+      if (this.isConnected || !this.src.startsWith('data:image/svg+xml;base64,')) return decode.call(this);
+      HTMLImageElement.prototype.decode = decode;
+      await decode.call(this);
+      await new Promise(resolve => { window.releaseDecode = resolve; window.heldDecode = true; });
+    };
+  });
+  const waitForHeldDecode = () => page.waitForFunction(() => window.heldDecode);
+  const releaseHeldDecode = () => page.evaluate(async () => {
+    window.releaseDecode();
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  });
+  const saved = await image.getAttribute('src');
+  await holdDecode();
+  await input('flowchart LR\nA[obsolete] --> B');
+  await waitForHeldDecode();
+  assert.equal(await status.textContent(), 'Updating diagram…');
+  assert.equal(await image.getAttribute('src'), saved);
+  await input('flowchart LR\nA -->');
+  await input('flowchart LR\nA[latest] --> B');
+  await ready();
+  const latest = await inspectImage();
+  assert.match(latest.text, /latest/);
+  assert.doesNotMatch(latest.text, /obsolete/);
+  await releaseHeldDecode();
+  assert.equal(await image.getAttribute('src'), latest.source);
+  assert.equal(await status.textContent(), '');
+
+  await holdDecode();
+  await input('flowchart LR\nA[discard on switch] --> B');
+  await waitForHeldDecode();
+  await button('Preview').click();
+  const second = 'flowchart LR\nA[second document] --> B';
+  await page.evaluate(text => window.mermaidTest.open('second', text), second);
+  assert.equal(await workspace.getAttribute('data-view'), 'split');
+  assert.equal(await source.inputValue(), second);
+  assert.equal(await image.count(), 0);
+  assert.equal(await status.textContent(), 'Rendering diagram…');
+  await ready();
+  const secondImage = await inspectImage();
+  assert.match(secondImage.text, /second document/);
+  await releaseHeldDecode();
+  assert.equal(await image.getAttribute('src'), secondImage.source);
+
+  await input('');
+  assert.equal(await image.count(), 0);
+  assert.match(await status.textContent(), /Enter Mermaid source/);
+  await input('flowchart LR\nA -->');
+  await page.waitForFunction(() => /Could not render the diagram/.test(document.querySelector('[role=status]').textContent));
+  assert.equal(await image.count(), 0);
+  assert.equal(await source.isEditable(), true);
+  console.log('PASS latest render completes before stale decode release, document generation reset, and local empty/error feedback');
+
+  const description = 'Start is connected to Finish by an arrow.';
+  await input(`flowchart LR\naccTitle: Steps\naccDescr: ${description}\nA[Start] --> B[Finish]`);
+  await ready();
+  const cdp = await context.newCDPSession(page);
+  const { root: axRoot } = await cdp.send('DOM.getDocument');
+  const { nodeId } = await cdp.send('DOM.querySelector', { nodeId: axRoot.nodeId, selector: '.mermaid-preview__canvas img' });
+  const { nodes } = await cdp.send('Accessibility.queryAXTree', { nodeId, role: 'image', accessibleName: 'Steps' });
+  assert.equal(nodes[0]?.description?.value, description);
+  await cdp.detach();
+  console.log('PASS Chromium accessibility tree exposes the Mermaid title and author description');
+
+  await page.evaluate(() => { window.mermaidTest.setTheme('dark'); window.mermaidTest.setLocale('zh-CN'); });
+  for (const [name, expected] of [['flowchart-elk', 'flowchart-elk'], ['state-legacy', 'stateDiagram'], ['eventmodeling', 'eventmodeling']]) {
+    await input(fixture(name));
+    await ready();
+    const result = await inspectImage();
+    assert.equal(result.diagram, expected);
+    assert.match(result.style, /background-color:\s*rgb\(32, 35, 40\)/);
+    if (name === 'eventmodeling') assert.ok(result.foreignObjects > 0);
+  }
+  assert.equal(await canvas.getAttribute('aria-label'), 'Mermaid 图表预览');
+  assert.equal(await button('适应画布').isVisible(), true);
+  assert.equal(await canvas.locator('svg').count(), 0);
+  assert.deepEqual(network, []);
+  assert.deepEqual(pageErrors, []);
+  console.log('PASS offline SVG isolation, ELK, legacy state, foreignObject, and bilingual dark/light rendering');
+} finally {
+  await browser?.close();
+  if (service?.httpServer) await new Promise(resolve => service.httpServer.close(resolve));
+  await rm(output, { recursive: true, force: true });
+}

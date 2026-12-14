@@ -1,0 +1,47 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Inkstone",
+  "mainBinaryName": "Inkstone",
+  "version": "0.3.8",
+  "identifier": "local.inkstone.tauri",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://127.0.0.1:5173",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [],
+    "withGlobalTauri": false,
+    "security": {
+      "capabilities": ["main"],
+      "csp": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self' ipc: https://ipc.localhost; base-uri 'none'; frame-src blob:; object-src 'none'; form-action 'none'",
+      "devCsp": "default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self' ipc: https://ipc.localhost ws://127.0.0.1:5173; base-uri 'none'; frame-src blob:; object-src 'none'; form-action 'none'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": ["../assets/inkstone.ico", "../assets/inkstone.png"],
+    "license": "MIT",
+    "licenseFile": "../LICENSE",
+    "resources": { "../LICENSE": "LICENSE", "../THIRD_PARTY_NOTICES.txt": "THIRD_PARTY_NOTICES.txt" },
+    "shortDescription": "墨页 Inkstone · 启动快、阅读舒适的 Markdown 阅读器",
+    "fileAssociations": [
+      { "ext": ["md", "markdown", "mdown", "mkd"], "name": "Markdown 文稿", "role": "Editor" },
+      { "ext": ["txt"], "name": "纯文本文稿", "role": "Editor" },
+      { "ext": ["html", "htm"], "name": "HTML 文稿", "role": "Editor" },
+      { "ext": ["mmd", "mermaid"], "name": "Mermaid 图表", "role": "Editor" },
+      { "ext": ["xmind"], "name": "XMind 工作簿", "role": "Viewer" }
+    ],
+    "windows": {
+      "webviewInstallMode": { "type": "embedBootstrapper", "silent": true },
+      "nsis": {
+        "installerIcon": "../assets/inkstone.ico",
+        "installMode": "currentUser",
+        "languages": ["SimpChinese", "English"],
+        "installerHooks": "windows/webview2.nsh"
+      }
+    }
+  }
+}

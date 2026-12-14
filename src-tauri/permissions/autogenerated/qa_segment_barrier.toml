@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-qa-segment-barrier"
+description = "Enables the qa_segment_barrier command without any pre-configured scope."
+commands.allow = ["qa_segment_barrier"]
+
+[[permission]]
+identifier = "deny-qa-segment-barrier"
+description = "Denies the qa_segment_barrier command without any pre-configured scope."
+commands.deny = ["qa_segment_barrier"]

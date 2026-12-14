@@ -1,0 +1,44 @@
+墨页 Inkstone 0.3.8 Windows x64 安装组件来源与许可
+
+安装包采用当前用户安装，提供简体中文和英文。安装器及 Inkstone.exe 均未签名。微软的数字签名仅覆盖 WebView2 引导程序。便携版使用系统已有的 WebView2 Runtime，不包含引导程序。
+
+Microsoft Edge WebView2 Runtime
+
+一般安装时，安装器检查计算机和当前用户的 WebView2 版本记录。任一范围存在四段数字且不全为零的有效版本时跳过安装。记录缺失、全零或格式错误且没有其他有效记录时，运行内嵌的 Evergreen Bootstrapper，由它联网向 Microsoft 获取适用的运行时。更新模式 /UPDATE 保留 Tauri 的跳过策略。
+
+WebView2 Runtime 适用 Microsoft 的软件许可条款。使用 WebView2 的本软件包含 Microsoft Defender SmartScreen 功能。启用该功能时，它会按照 Microsoft 隐私声明和 Microsoft Edge 隐私白皮书收集用户信息并发送给 Microsoft。Windows 7 和 8.1 用户请注意，运行时可能定期检查更新，并在不另行通知的情况下下载和安装更新。这项告知不表示墨页支持这些系统。
+
+Microsoft 隐私声明
+https://aka.ms/privacy
+Microsoft Edge 隐私白皮书中的 SmartScreen 说明
+https://learn.microsoft.com/en-us/microsoft-edge/privacy-whitepaper#smartscreen
+WebView2 下载及许可条款入口（选择 Evergreen Bootstrapper 的 Download）
+https://developer.microsoft.com/en-us/microsoft-edge/webview2/#download
+微软下载页面提供的 Evergreen 许可原文（JSON 内的 evergreenHtml，参见第 2、9 条）
+https://developer.microsoft.com/microsoft-edge/api/eula/webview2?locale=en-us
+官方分发文档
+https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/distribution
+官方 Evergreen Bootstrapper 下载地址
+https://go.microsoft.com/fwlink/p/?LinkId=2124703
+
+此版本使用的引导程序为 MicrosoftEdgeWebview2Setup.exe，文件版本 1.3.327.25，签名者 Microsoft Corporation，SHA-256 为 aa0d34bc63ae42c4f6164c2ee6ecfdf573004a2d073234ef23394a8d8ada2577。微软会更新下载内容，引导程序的文件版本与最终安装的运行时版本相互独立。
+
+NSIS 和 Tauri
+
+使用 NSIS 3.13 生成安装包。NSIS 主体、插件及图形资源一般适用 zlib/libpng 许可，另有标注的组件依其自身许可。所用 LZMA 压缩模块适用 Common Public License 1.0，附有专门的链接例外。完整说明见 NSIS 发行包中的 COPYING 及下方许可页面。
+NSIS 项目及许可
+https://nsis.sourceforge.io/License
+Tauri 提供的 NSIS 3.13 工具包
+https://github.com/tauri-apps/binary-releases/releases/download/nsis-3.13/nsis-3.13.zip
+
+Tauri CLI 2.12.6 使用 tauri-bundler 2.10.6 的原始安装模板，通过官方 installerHooks 接入墨页的 WebView2 检查。Tauri 及 nsis-tauri-utils 0.5.3 插件提供 MIT 或 Apache-2.0 许可选项。
+Tauri 模板与打包工具来源
+https://github.com/tauri-apps/tauri/tree/tauri-cli-v2.12.6/crates/tauri-bundler/src/bundle/windows/nsis
+Tauri 许可原文
+https://github.com/tauri-apps/tauri/blob/tauri-cli-v2.12.6/LICENSE-MIT
+https://github.com/tauri-apps/tauri/blob/tauri-cli-v2.12.6/LICENSE-APACHE-2.0
+NSIS 插件源码、许可声明及二进制发布
+https://github.com/tauri-apps/nsis-tauri-utils/tree/nsis_tauri_utils-v0.5.3#license
+https://github.com/tauri-apps/nsis-tauri-utils/releases/tag/nsis_tauri_utils-v0.5.3
+
+Inkstone 的许可见 LICENSE，应用其他依赖的声明见 THIRD_PARTY_NOTICES.txt。以上链接指向各组件的来源及适用条款。

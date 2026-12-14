@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-startup-trace-clock"
+description = "Enables the startup_trace_clock command without any pre-configured scope."
+commands.allow = ["startup_trace_clock"]
+
+[[permission]]
+identifier = "deny-startup-trace-clock"
+description = "Denies the startup_trace_clock command without any pre-configured scope."
+commands.deny = ["startup_trace_clock"]

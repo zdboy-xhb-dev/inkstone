@@ -1,0 +1,23 @@
+.html-document-preview {
+  flex: 0 1 40%;
+  min-height: 0;
+  max-height: 42vh;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--border, #e4e2dc);
+  border-radius: 6px;
+  background: var(--canvas, #fdfcf9);
+  color: var(--text, #292b2a);
+}
+
+.html-document-preview iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: var(--canvas, #fdfcf9);
+}
+
+@media (max-width: 600px), (max-height: 560px) {
+  .html-document-preview { flex-basis: 35%; }
+}

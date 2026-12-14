@@ -1,0 +1,22 @@
+{
+  "identifier": "main",
+  "description": "只允许主窗口使用墨页的文稿接口与定向事件。",
+  "webviews": ["main"],
+  "permissions": [
+    "core:event:allow-listen", "core:event:allow-unlisten",
+    "allow-get-open-requests", "allow-open-requested-file", "allow-dismiss-open-request",
+    "allow-get-workspace", "allow-get-preferences", "allow-get-system-ui-language",
+    "allow-save-preferences", "allow-reset-preferences",
+    "allow-sync-menu-state", "allow-open-recent-file", "allow-reveal-file",
+    "allow-write-clipboard", "allow-read-clipboard", "allow-get-reference", "allow-resolve-image",
+    "allow-choose-workspace", "allow-commit-workspace-selection", "allow-refresh-workspace", "allow-open-file",
+    "allow-open-file-progressively", "allow-read-file", "allow-read-document-preview",
+    "allow-get-document-view", "allow-set-document-view",
+    "allow-startup-state", "allow-get-workspace-tree", "allow-restore-last-document",
+    "allow-shell-painted", "allow-window-ready", "allow-startup-candidate", "allow-native-command",
+    "allow-list-document-siblings", "allow-open-sibling-document",
+    "allow-save-file", "allow-create-file", "allow-export-file", "allow-confirm-unsaved",
+    "allow-pick-image", "allow-set-dirty", "allow-finish-close", "allow-dispatch-shortcut",
+    "allow-load-draft", "allow-save-draft", "allow-remove-draft"
+  ]
+}

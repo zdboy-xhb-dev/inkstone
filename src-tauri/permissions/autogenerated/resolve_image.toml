@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-resolve-image"
+description = "Enables the resolve_image command without any pre-configured scope."
+commands.allow = ["resolve_image"]
+
+[[permission]]
+identifier = "deny-resolve-image"
+description = "Denies the resolve_image command without any pre-configured scope."
+commands.deny = ["resolve_image"]

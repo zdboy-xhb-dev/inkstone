@@ -1,0 +1,27 @@
+.inkstone-math-display, .inkstone-diagram, .inkstone-format-block-error {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 0.8em 0;
+}
+
+.inkstone-math-display > .katex-display { margin: 0.55em 0; }
+.inkstone-math .katex .cjk_fallback { font-family: 'Microsoft YaHei', 'Segoe UI', sans-serif; }
+.inkstone-diagram > img { display: block; margin-inline: auto; max-width: none; height: auto; }
+.inkstone-format-error { color: var(--error, #a84232); }
+.inkstone-format-error > code { color: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+.inkstone-format-error-message { font-size: 0.9em; }
+.inkstone-format-block-error > .inkstone-format-error-message { display: block; }
+
+.inkstone-xmind-sheet { margin: 1.1em 0; }
+.inkstone-xmind-sheet ul { padding-inline-start: 1.35em; }
+.inkstone-xmind-floating { list-style-type: circle; }
+.inkstone-xmind-note { white-space: pre-wrap; overflow-wrap: anywhere; }
+.inkstone-xmind-omitted { color: var(--muted, #68645d); font-size: 0.9em; }
+
+@media print {
+  .inkstone-diagram, .inkstone-math-display { break-inside: avoid; }
+  .inkstone-diagram, .inkstone-format-block-error, .inkstone-math-display { overflow: visible; }
+  .inkstone-diagram > img { max-width: 100%; max-height: var(--inkstone-diagram-print-height, 250mm); object-fit: contain; }
+  .inkstone-math-display > .katex-display > .katex { white-space: normal; }
+}

@@ -1,0 +1,11 @@
+[
+  { "id": "utf8", "label": "UTF-8" },
+  { "id": "utf16le", "label": "UTF-16 LE" },
+  { "id": "utf16be", "label": "UTF-16 BE" },
+  { "id": "gb18030", "label": "GB18030" },
+  { "id": "gbk", "label": "GBK / Windows-936" },
+  { "id": "big5", "label": "Big5" },
+  { "id": "shift_jis", "label": "Shift-JIS" },
+  { "id": "euc-kr", "label": "EUC-KR" },
+  { "id": "windows1252", "label": "Windows-1252" }
+]

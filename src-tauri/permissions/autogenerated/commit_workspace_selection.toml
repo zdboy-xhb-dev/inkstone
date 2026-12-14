@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-commit-workspace-selection"
+description = "Enables the commit_workspace_selection command without any pre-configured scope."
+commands.allow = ["commit_workspace_selection"]
+
+[[permission]]
+identifier = "deny-commit-workspace-selection"
+description = "Denies the commit_workspace_selection command without any pre-configured scope."
+commands.deny = ["commit_workspace_selection"]

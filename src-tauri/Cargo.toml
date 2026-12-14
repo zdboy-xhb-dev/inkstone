@@ -1,0 +1,68 @@
+[package]
+name = "inkstone"
+version = "0.3.8"
+edition = "2021"
+license = "MIT"
+description = "A fast-starting Markdown reader for Windows with adjustable typography and offline editing."
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]
+qa = ["tauri/dynamic-acl"]
+single-window-probe = ["tauri/unstable"]
+native-window-probe = []
+native-startup = ["tauri/unstable", "windows/Win32_UI_Controls_RichEdit", "windows/Win32_UI_Input_KeyboardAndMouse", "windows/Win32_System_Threading"]
+startup-diagnostic = ["tauri/dynamic-acl", "windows/Win32_System_Performance", "windows/Win32_System_Threading"]
+
+[[example]]
+name = "single_window_startup"
+required-features = ["single-window-probe"]
+
+[[example]]
+name = "native_single_window_startup"
+required-features = ["native-window-probe"]
+
+[build-dependencies]
+tauri-build = { version = "=2.7.4", features = [] }
+
+[dependencies]
+ammonia = "=4.1.2"
+arboard = { version = "=3.7.0", default-features = false }
+base64 = "=0.22.1"
+dunce = "=1.0.5"
+encoding_rs = "=0.8.35"
+percent-encoding = "=2.3.2"
+png = "=0.18.1"
+rfd = { version = "=0.18.0", default-features = false }
+serde = { version = "=1.0.229", features = ["derive"] }
+serde_json = "=1.0.154"
+sha2 = "=0.10.9"
+tauri = { version = "=2.12.5", default-features = false, features = ["wry", "compression", "common-controls-v6"] }
+tempfile = "=3.27.0"
+tokio = { version = "=1.54.1", features = ["io-util", "net", "sync", "time"] }
+url = "=2.5.8"
+uuid = { version = "=1.29.0", features = ["v4"] }
+webview2-com = "=0.39.1"
+windows = { version = "=0.62.2", features = [
+    "Win32_Foundation",
+    "Win32_Globalization",
+    "Win32_Graphics_Dwm",
+    "Win32_Graphics_Gdi",
+    "Win32_Security",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Com",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Memory",
+    "Win32_System_Pipes",
+    "Win32_System_Registry",
+    "Win32_UI_Accessibility",
+    "Win32_UI_Controls",
+    "Win32_UI_Controls_Dialogs",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_Common",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[profile.release]
+strip = true
+lto = "thin"

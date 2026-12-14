@@ -1,0 +1,40 @@
+html[data-inkstone-starting]:not([data-inkstone-ready]) #root {
+  visibility: hidden;
+}
+
+html[data-theme='dark'] {
+  background: #202422;
+  color-scheme: dark;
+}
+
+.inkstone-bootstrap {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 12px;
+  background: #fdfcf9;
+  color: #292b2a;
+  font: 14px/1.8 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  text-align: center;
+}
+
+html[data-theme='dark'] .inkstone-bootstrap {
+  background: #202422;
+  color: #e4e5dc;
+  color-scheme: dark;
+}
+
+.inkstone-bootstrap p {
+  margin: 0 24px;
+}
+
+.inkstone-bootstrap button {
+  padding: 6px 16px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}

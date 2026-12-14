@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-confirm-unsaved"
+description = "Enables the confirm_unsaved command without any pre-configured scope."
+commands.allow = ["confirm_unsaved"]
+
+[[permission]]
+identifier = "deny-confirm-unsaved"
+description = "Denies the confirm_unsaved command without any pre-configured scope."
+commands.deny = ["confirm_unsaved"]

@@ -1,0 +1,90 @@
+<p align="center"><a href="README.md">简体中文</a> · <strong>English</strong></p>
+
+<p align="center"><img src="docs/media/cover.jpg" alt="Inkstone, a Markdown reader and editor for Windows" width="100%"></p>
+
+<h1 align="center">Inkstone</h1>
+<p align="center"><strong>Markdown, ready to read.</strong><br>Inkstone is a lightweight Markdown reader.<br>Quick to start, comfortable to read.</p>
+
+<p align="center">
+  <a href="https://github.com/zdboy-xhb-dev/inkstone/releases"><img alt="Version 0.3.8" src="https://img.shields.io/badge/Inkstone-v0.3.8-303F35?style=flat-square"></a>
+  <img alt="Windows x64" src="https://img.shields.io/badge/Windows-x64-0078D4?style=flat-square">
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-107C70?style=flat-square"></a>
+</p>
+
+<p align="center">
+  <a href="#run-from-source"><strong>Run from source</strong></a> · <a href="USAGE.md">User guide (Chinese)</a> · <a href="https://github.com/zdboy-xhb-dev/inkstone/releases">Releases</a>
+</p>
+
+## Read and edit Markdown in one place
+
+Open a project README or your own notes. Use the outline to jump to a section and edit the text right there. Headings, quotes, and lists take shape as you type. Press <kbd>Ctrl</kbd> + <kbd>/</kbd> to see the Markdown source. Press it again to return to the formatted view.
+
+![A Markdown note in light mode with a quote, a table, and a checklist](docs/media/write.webp)
+
+| Edit Markdown alongside the outline | Preview a Mermaid diagram as you write |
+| --- | --- |
+| [![Markdown source view](docs/media/source.webp)](docs/media/source.webp) | [![Mermaid source and a route diagram](docs/media/read.webp)](docs/media/read.webp) |
+
+Write equations, highlight code, import XMind maps as Markdown outlines, or export notes to HTML and PDF. Your files stay in the folders you choose. If a file has changed since a draft was saved, you can compare the two versions before deciding which one to keep.
+
+## Also read TXT files
+
+Reopen a TXT file to pick up where you left off.
+
+![Inkstone in dark mode with a chapter outline beside the text](docs/media/reader.webp)
+
+- **Start reading right away.** For large TXT files that support progressive loading, the opening paragraphs appear while the rest loads in the background. You can edit once the whole file is ready.
+- **Set your own pace.** In TXT reading mode, press <kbd>←</kbd> or <kbd>→</kbd> to turn a page. Use <kbd>↑</kbd> and <kbd>↓</kbd> to scroll by an amount you choose in Preferences.
+- **Revisit a favorite chapter.** Select its title in the outline to jump straight there. Switch to dark mode for late-night reading.
+
+## Download and install
+
+| Windows x64 | Which one should I choose? |
+| --- | --- |
+| Installer (EXE) | Recommended for first-time users. Installs for your Windows account and downloads WebView2 if needed. |
+| Portable ZIP | If you already have WebView2, extract the entire archive and run `Inkstone-win32-x64/Inkstone.exe`. |
+
+Both editions require [Microsoft Edge WebView2](https://developer.microsoft.com/en-us/microsoft-edge/webview2/#download-section). Preferences, reading positions, and drafts stay in your Windows user profile when you move the portable folder.
+
+Inkstone can follow your system language. To switch from Chinese to English, press <kbd>Ctrl</kbd> + <kbd>,</kbd> and choose **通用 → 界面语言 → English**.
+
+<details>
+<summary>How do I verify my download?</summary>
+
+Check the [releases page](https://github.com/zdboy-xhb-dev/inkstone/releases) for published builds and checksums. Local builds are unsigned by default. Do not run a file if its source is unclear or its hash differs.
+
+```powershell
+Get-FileHash .\Inkstone_0.3.8_x64-setup.exe -Algorithm SHA256
+```
+
+</details>
+
+<details>
+<summary>What was tested with long documents?</summary>
+
+Tests in the 0.3.8 series covered reading, editing, saving, and reopening a 50 MiB Chinese TXT file. A separate document with 244,000 numbered lines was used to check position recovery. Some encodings and draft recovery cases require a full read. Opening times depend on the file, storage, and runtime.
+
+[Progressive loading](src-tauri/src/storage/session.rs) · [Document integration tests](tests/tauri-document-integration.mjs)
+
+</details>
+
+## Run from source
+
+On Windows x64, install Node.js 24, stable Rust with the MSVC toolchain, Visual Studio 2022 C++ Build Tools, the Windows SDK, and WebView2. Run these commands from the project root.
+
+```powershell
+npm ci
+npm run tauri -- dev
+```
+
+Packaging requires NSIS and the Microsoft WebView2 bootstrapper. The first build may need internet access. The following command produces an unsigned installer.
+
+```powershell
+npm run tauri -- build --target x86_64-pc-windows-msvc --features native-startup --bundles nsis --ci --no-sign --no-binary-patching -- --locked
+```
+
+## Feedback and license
+
+When [reporting an issue](https://github.com/zdboy-xhb-dev/inkstone/issues), include your Windows version, file format, approximate file size, and steps to reproduce it. Please use a shareable sample in place of a private document. [Pull requests](https://github.com/zdboy-xhb-dev/inkstone/pulls) are welcome.
+
+[MIT License](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.txt)

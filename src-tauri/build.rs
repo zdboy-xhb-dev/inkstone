@@ -1,0 +1,66 @@
+fn main() {
+    println!("cargo:rerun-if-changed=../assets/inkstone-about.ico");
+    println!("cargo:rerun-if-changed=../assets/inkstone-document.ico");
+    println!("cargo:rerun-if-changed=../assets/inkstone.ico");
+    let windows = tauri_build::WindowsAttributes::new()
+        .append_rc_content(r#"32513 ICON "../assets/inkstone-about.ico""#)
+        .append_rc_content(r#"32514 ICON "../assets/inkstone-document.ico""#);
+    tauri_build::try_build(
+        tauri_build::Attributes::new()
+            .windows_attributes(windows)
+            .app_manifest(tauri_build::AppManifest::new().commands(&[
+                "get_open_requests",
+                "open_requested_file",
+                "dismiss_open_request",
+                "get_workspace",
+                "get_preferences",
+                "get_system_ui_language",
+                "save_preferences",
+                "reset_preferences",
+                "sync_menu_state",
+                "open_recent_file",
+                "reveal_file",
+                "write_clipboard",
+                "read_clipboard",
+                "get_reference",
+                "resolve_image",
+                "choose_workspace",
+                "commit_workspace_selection",
+                "refresh_workspace",
+                "open_file",
+                "open_file_progressively",
+                "read_file",
+                "read_document_preview",
+                "get_document_view",
+                "set_document_view",
+                "startup_state",
+                "get_workspace_tree",
+                "restore_last_document",
+                "shell_painted",
+                "window_ready",
+                "startup_candidate",
+                "native_command",
+                "startup_trace_clock",
+                "startup_trace_submit",
+                "list_document_siblings",
+                "open_sibling_document",
+                "save_file",
+                "create_file",
+                "export_file",
+                "confirm_unsaved",
+                "pick_image",
+                "set_dirty",
+                "finish_close",
+                "dispatch_shortcut",
+                "load_draft",
+                "save_draft",
+                "remove_draft",
+                "qa_snapshot",
+                "qa_enqueue",
+                "qa_segment_barrier",
+                "qa_menu_action",
+                "qa_close_window",
+            ])),
+    )
+    .expect("生成墨页的 Tauri 配置和命令权限");
+}

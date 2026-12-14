@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-qa-close-window"
+description = "Enables the qa_close_window command without any pre-configured scope."
+commands.allow = ["qa_close_window"]
+
+[[permission]]
+identifier = "deny-qa-close-window"
+description = "Denies the qa_close_window command without any pre-configured scope."
+commands.deny = ["qa_close_window"]

@@ -1,0 +1,424 @@
+{
+  "settings": {
+    "title": "偏好设置",
+    "close": "关闭偏好设置",
+    "closeHint": "关闭偏好设置 · Esc",
+    "navigation": "设置导航",
+    "sectionsLabel": "偏好设置分组",
+    "sectionAria": "{section}设置",
+    "section": {
+      "files": "文件",
+      "editor": "编辑器",
+      "images": "图像",
+      "markdown": "Markdown",
+      "export": "导出",
+      "appearance": "外观",
+      "general": "通用"
+    },
+    "group": {
+      "save": "保存文稿",
+      "browse": "打开与浏览",
+      "reading": "阅读与导航",
+      "writing": "书写体验",
+      "input": "智能输入",
+      "source": "源码模式",
+      "copy": "复制与剪切",
+      "insert": "插入与存储",
+      "syntax": "语法扩展",
+      "output": "生成 Markdown",
+      "pdf": "PDF 页面",
+      "content": "内容与输出",
+      "theme": "主题与正文",
+      "code": "代码显示",
+      "details": "正文细节",
+      "interface": "界面与统计",
+      "window": "窗口",
+      "language": "语言"
+    },
+    "search": {
+      "label": "搜索设置",
+      "placeholder": "搜索设置…",
+      "clear": "清空设置搜索",
+      "clearHint": "清空搜索",
+      "heading": "搜索设置",
+      "summaryOne": "“{query}” · {count} 项匹配设置",
+      "summaryMany": "“{query}” · {count} 项匹配设置",
+      "sectionCountOne": "{count} 项",
+      "sectionCountMany": "{count} 项",
+      "emptyTitle": "没有找到相关设置",
+      "emptyBody": "试试“保存”“字体”“图片”或其他关键词。",
+      "emptyAction": "清空搜索，查看全部分组"
+    },
+    "saveError": {
+      "title": "设置未能保存",
+      "body": "请重试刚才的修改。当前设置尚未成功写入本机。"
+    },
+    "footer": {
+      "reset": "恢复默认",
+      "saving": "正在保存设置…",
+      "error": "保存失败，请查看提示",
+      "saved": "已自动保存到本机",
+      "done": "完成",
+      "esc": "Esc"
+    },
+    "error": {
+      "integer": "请输入 {min}–{max}{unit} 范围内的整数。",
+      "number": "请输入 {min}–{max}{unit} 范围内的数值。",
+      "folderEmpty": "请填写相对于文稿的素材目录。",
+      "folderRelative": "请使用相对目录，例如 assets/images，不支持外部路径。",
+      "folderSegments": "目录不能包含上级路径、空目录名或 Windows 保留名称。"
+    },
+    "unit": {
+      "seconds": "秒",
+      "px": "px",
+      "pxPerStep": "px/次",
+      "times": "倍",
+      "words": "字",
+      "millimeters": "mm",
+      "points": "pt"
+    },
+    "note": {
+      "images": "图像在本机处理。本版不提供图床上传、远程图片自动下载或网络账户连接。",
+      "markdown": "可切换到源码模式，直接查看和编辑数学公式、Mermaid 图表、脚注和原始 HTML 的语法。",
+      "general": "本版不提供自动更新、使用统计或网络账户服务。所有偏好设置保存在本机，无需登录。"
+    },
+    "field": {
+      "autoSave": {
+        "label": "自动保存",
+        "detail": "停止输入片刻后，将修改保存到当前文件。未命名文稿仍需先选择保存位置。"
+      },
+      "autoSaveDelay": {
+        "label": "自动保存等待时间",
+        "detail": "从最后一次编辑开始计时。"
+      },
+      "saveOnSwitch": {
+        "label": "切换文稿时保存",
+        "detail": "切换文件或工作区前先保存修改；保存失败时留在当前文稿。"
+      },
+      "lineEnding": {
+        "label": "保存时的换行符",
+        "detail": "“保留原样”沿用文稿已有的换行格式。"
+      },
+      "restoreLastFile": {
+        "label": "重新打开上次的文稿",
+        "detail": "启动墨页时，恢复上次打开的工作区与文稿。"
+      },
+      "rememberRecent": {
+        "label": "记住最近打开的文件",
+        "detail": "在文件菜单的“最近打开”中保留本机文件记录。"
+      },
+      "showHiddenFiles": {
+        "label": "显示隐藏文件",
+        "detail": "在工作区中显示名称以点号开头的文件与文件夹。"
+      },
+      "arrowScrollStep": {
+        "label": "方向键滚动速度",
+        "detail": "TXT 阅读时，↑ ↓ 按设定距离滚动，← → 按视口翻页。"
+      },
+      "typewriter": {
+        "label": "打字机模式",
+        "detail": "输入时，让当前段落保持在编辑区域的中部。"
+      },
+      "spellcheck": {
+        "label": "拼写检查",
+        "detail": "使用系统提供的拼写检查能力；支持的语言取决于系统。"
+      },
+      "markdownShortcuts": {
+        "label": "Markdown 输入快捷方式",
+        "detail": "输入 #、> 或列表标记后按空格，直接转换为排版。"
+      },
+      "pasteMarkdown": {
+        "label": "粘贴时解析 Markdown",
+        "detail": "在排版模式中，将粘贴的 Markdown 文本转换为相应格式。"
+      },
+      "autoPairBrackets": {
+        "label": "自动补全括号",
+        "detail": "输入左括号时，自动补上相应的右括号。"
+      },
+      "autoPairQuotes": {
+        "label": "自动补全引号",
+        "detail": "输入引号时，自动插入成对引号。"
+      },
+      "smartPunctuation": {
+        "label": "智能标点",
+        "detail": "在排版模式中，将常见的直引号与连字符转换为印刷标点。"
+      },
+      "sourceLineNumbers": {
+        "label": "显示源码行号",
+        "detail": "在源码编辑器左侧显示行号。"
+      },
+      "sourceWordWrap": {
+        "label": "源码自动换行",
+        "detail": "长行在编辑器宽度内折行，不改变文稿中的实际换行符。"
+      },
+      "sourceFontSize": {
+        "label": "源码字号",
+        "detail": "仅调整源码模式中的文字大小。"
+      },
+      "tabSize": {
+        "label": "Tab 缩进宽度",
+        "detail": "在源码中按 Tab 时插入的空格数。"
+      },
+      "copyMarkdownByDefault": {
+        "label": "默认复制为 Markdown",
+        "detail": "使用常规复制命令时，将选中的排版内容复制为 Markdown 源码。"
+      },
+      "lineWiseCopyCut": {
+        "label": "未选中文字时复制或剪切整行",
+        "detail": "源码模式中，没有选区时对光标所在行执行复制或剪切。"
+      },
+      "imageInsertAction": {
+        "label": "插入本地图片时",
+        "detail": "嵌入使文稿自带图片；复制到素材目录可让 Markdown 文件保持轻便。"
+      },
+      "imageFolder": {
+        "label": "素材目录",
+        "detail": "相对于文稿所在文件夹，例如 assets 或 assets/images。"
+      },
+      "preferRelativeImages": {
+        "label": "优先使用相对路径",
+        "detail": "复制到素材目录的图片，使用相对于文稿的路径进行引用。"
+      },
+      "highlightEnabled": {
+        "label": "高亮标记",
+        "detail": "支持 ==高亮文字== 的输入与排版。"
+      },
+      "superscriptEnabled": {
+        "label": "上标",
+        "detail": "支持 ^上标^ 的输入与排版。"
+      },
+      "subscriptEnabled": {
+        "label": "下标",
+        "detail": "支持 ~下标~ 的输入与排版。"
+      },
+      "markdownBullet": {
+        "label": "无序列表标记",
+        "detail": "编辑后生成 Markdown 时，使用此符号表示无序列表。"
+      },
+      "exportPageSize": {
+        "label": "纸张大小",
+        "detail": "用于 PDF 导出的页面尺寸。"
+      },
+      "exportLandscape": {
+        "label": "横向页面",
+        "detail": "使用横向纸张，为宽表格和代码留出更多空间。"
+      },
+      "exportMargin": {
+        "label": "页边距",
+        "detail": "页面四边使用相同的留白。"
+      },
+      "exportFontSize": {
+        "label": "正文字号",
+        "detail": "导出文件中的正文大小，独立于编辑器字号。"
+      },
+      "exportPrintBackground": {
+        "label": "打印背景颜色",
+        "detail": "PDF 中保留代码块、表头等内容的背景颜色。"
+      },
+      "exportIncludeTitle": {
+        "label": "在内容前添加文稿名称",
+        "detail": "使用文件名作为导出文稿的标题；文稿已有标题时可关闭。"
+      },
+      "exportOpenAfter": {
+        "label": "导出后打开文件",
+        "detail": "完成导出后，使用系统默认应用打开生成的文件。"
+      },
+      "theme": {
+        "label": "主题",
+        "detail": "墨页独立实现的主题样式，立即应用到编辑界面。"
+      },
+      "fontFamily": {
+        "label": "正文字体",
+        "detail": "使用本机已安装的字体，不下载外部字体。"
+      },
+      "fontSize": {
+        "label": "正文字号",
+        "detail": "调整排版模式中的正文大小。"
+      },
+      "lineHeight": {
+        "label": "正文行高",
+        "detail": "行间距相对于正文字号的倍数。"
+      },
+      "contentWidth": {
+        "label": "正文最大宽度",
+        "detail": "宽屏下限制每行长度；窄窗口会自动适应可用空间。"
+      },
+      "codeFontFamily": {
+        "label": "代码字体",
+        "detail": "用于代码块和源码模式；未安装时使用系统等宽字体。"
+      },
+      "codeFontSize": {
+        "label": "代码块字号",
+        "detail": "调整排版模式中代码块的字号。"
+      },
+      "underlineLinks": {
+        "label": "显示链接下划线",
+        "detail": "为正文中的链接添加下划线，便于辨认。"
+      },
+      "headingAutoNumber": {
+        "label": "标题自动编号",
+        "detail": "在排版中为标题显示层级编号，不改写 Markdown 原文。"
+      },
+      "showToolbar": {
+        "label": "显示格式工具栏",
+        "detail": "在文稿上方显示标题、列表和其他格式按钮。"
+      },
+      "showOutline": {
+        "label": "显示本页大纲",
+        "detail": "宽窗口中，在右侧显示文稿的章节大纲。"
+      },
+      "showStatusBar": {
+        "label": "显示状态栏",
+        "detail": "在窗口底部显示保存状态、编码与编辑模式。"
+      },
+      "showWordCount": {
+        "label": "显示字数统计",
+        "detail": "在状态栏中显示字符数与字数。"
+      },
+      "wordsPerMinute": {
+        "label": "每分钟阅读字数",
+        "detail": "用于估算大纲中的阅读时长。"
+      },
+      "uiLanguage": {
+        "label": "界面语言",
+        "detail": "切换后立即应用到界面与菜单；跟随系统时使用系统语言。"
+      },
+      "autoHideMenuBar": {
+        "label": "自动隐藏菜单栏",
+        "detail": "需要时按 Alt 显示菜单；关闭此选项可始终显示菜单栏。"
+      },
+      "alwaysOnTop": {
+        "label": "窗口始终置顶",
+        "detail": "将墨页窗口保持在其他普通窗口的上方。"
+      }
+    },
+    "option": {
+      "lineEnding": {
+        "preserve": "保留原样",
+        "lf": "LF · Unix",
+        "crlf": "CRLF · Windows"
+      },
+      "tabSize": {
+        "2": "2 个空格",
+        "4": "4 个空格",
+        "8": "8 个空格"
+      },
+      "imageInsertAction": {
+        "embed": "嵌入文稿 · Data URI",
+        "copy": "复制到文稿旁的素材目录"
+      },
+      "markdownBullet": {
+        "-": "短横线  -",
+        "*": "星号  *",
+        "+": "加号  +"
+      },
+      "exportPageSize": {
+        "A4": "A4 · 210 × 297 mm",
+        "A5": "A5 · 148 × 210 mm",
+        "Letter": "Letter · 216 × 279 mm"
+      },
+      "fontFamily": {
+        "serif": "衬线字体 · 书页感",
+        "sans": "无衬线字体 · 清晰简洁",
+        "system": "系统默认字体"
+      },
+      "codeFontFamily": {
+        "Cascadia Code": "Cascadia Code",
+        "Consolas": "Consolas",
+        "Courier New": "Courier New"
+      }
+    },
+    "language": {
+      "group": "语言",
+      "current": "当前界面语言：{language}"
+    }
+  },
+  "themes": {
+    "paper": "墨页 · 纸白",
+    "github": "Github",
+    "newsprint": "Newsprint",
+    "night": "Night",
+    "pixyll": "Pixyll",
+    "whitey": "Whitey",
+    "system": "跟随系统"
+  },
+  "languages": {
+    "system": "跟随系统",
+    "zh-CN": "简体中文",
+    "en": "English"
+  },
+  "editor": {
+    "toolbar": "文稿格式",
+    "heading1": "一级标题",
+    "heading2": "二级标题",
+    "bold": "粗体 · Ctrl+B",
+    "italic": "斜体 · Ctrl+I",
+    "strike": "删除线",
+    "bulletList": "无序列表",
+    "orderedList": "有序列表",
+    "taskList": "任务列表",
+    "quote": "引用",
+    "codeBlock": "代码块",
+    "link": "插入链接",
+    "image": "插入图片",
+    "imagePreview": {
+      "alt": "文稿图片",
+      "decoding": "图片无法解码，请选择有效的图像文件。",
+      "remote": "远程图片未加载；可使用“插入图片”将本地图片嵌入文稿。",
+      "loading": "正在读取图片…",
+      "missing": "图片暂不可用：{name}",
+      "unreadable": "无法读取图片，请检查文件是否仍在原位置。"
+    },
+    "table": {
+      "menu": "表格操作",
+      "insert": "插入 3 × 3 表格",
+      "rowAfter": "在下方添加行",
+      "columnAfter": "在右侧添加列",
+      "deleteRow": "删除当前行",
+      "deleteColumn": "删除当前列",
+      "deleteTable": "删除表格"
+    },
+    "undo": "撤销 · Ctrl+Z",
+    "redo": "重做 · Ctrl+Shift+Z",
+    "sourceNote": "TXT 原文 · 保留全部文字",
+    "markdownNote": "Markdown 原文 · 保留所有语法",
+    "sourceLargeNote": "长文稿暂不显示行号，以保持编辑流畅。",
+    "label": {
+      "reading": "TXT 阅读区",
+      "plain": "纯文本编辑器",
+      "markdown": "Markdown 源码"
+    }
+  },
+  "paged": {
+    "navigation": "长文本分页",
+    "first": "开头",
+    "previous": "上一段",
+    "next": "下一段",
+    "last": "末尾",
+    "rangeTitle": "全选与撤销作用于当前段",
+    "range": "{start}–{end} / {total} 字符",
+    "help": " · 全选与撤销作用于当前段"
+  },
+  "encoding": {
+    "trigger": "文本编码 {current}",
+    "triggerGuessed": "文本编码 {current}（推测）",
+    "title": "显示文本编码选项",
+    "guessed": "推测",
+    "options": "文本编码选项",
+    "guessedNote": "当前编码为自动推测。文字显示异常时，可指定编码重新打开。",
+    "select": "选择文本编码",
+    "reopen": "按此编码重新打开",
+    "saveAs": "另存为此编码…"
+  },
+  "outline": {
+    "navigation": "章节导航"
+  },
+  "documents": {
+    "xmind": {
+      "loading": "正在读取 XMind 文稿…",
+      "canvas": "画布",
+      "import": "导入 Markdown",
+      "exportMissing": "没有可导出的 XMind 文稿。"
+    }
+  }
+}

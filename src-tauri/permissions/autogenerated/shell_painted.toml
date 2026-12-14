@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-shell-painted"
+description = "Enables the shell_painted command without any pre-configured scope."
+commands.allow = ["shell_painted"]
+
+[[permission]]
+identifier = "deny-shell-painted"
+description = "Denies the shell_painted command without any pre-configured scope."
+commands.deny = ["shell_painted"]

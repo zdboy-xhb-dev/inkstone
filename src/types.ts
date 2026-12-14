@@ -1,0 +1,115 @@
+export type FsNode = {
+  name: string;
+  path: string;
+  relativePath: string;
+  kind: 'file' | 'directory';
+  children?: FsNode[];
+  previewEligible?: boolean;
+};
+export type DocumentData = {
+  invariantAscii?: { sessionId: string; sourceVersion: string; units: number };
+  path: string;
+  name: string;
+  markdown: string;
+  revision: string;
+  encoding?: string;
+  bom?: boolean;
+  encodingGuessed?: boolean;
+  binaryBase64?: string;
+};
+export type DocumentViewMode = 'rich' | 'source' | 'reading';
+// Offsets are UTF-16 code units in the normalized LF text used by DocumentData.
+export type DocumentViewState = {
+  anchor: number;
+  scrollTop: number;
+  mode: DocumentViewMode;
+  revision?: string;
+  excerpt?: string;
+  pageOffset?: number;
+  pageInset?: number;
+};
+import type { NativeBridge } from './native-source';
+import type { Continuation } from './startup-surface-segments';
+import type { PresentationHost, StartupFlow } from './startup-surface-protocol';
+export type DocumentPreview = {
+  sessionId?: string;
+  sourceVersion?: string;
+  path: string;
+  name: string;
+  text: string;
+  encoding: string;
+  bom: boolean;
+  encodingGuessed?: boolean;
+  textVerified?: boolean;
+  totalBytes: number;
+  headBytes: number;
+  // Optional history-window offsets. viewStart locates text[0] in the full
+  // normalized text; viewAnchor locates the saved position inside text.
+  viewStart?: number;
+  viewAnchor?: number;
+  viewScrollTop?: number;
+  viewPageInset?: number;
+  viewMode?: DocumentViewMode;
+};
+export type StartupDocument = { path: string; name: string; bytes: number; previewEligible: boolean; view?: DocumentViewState };
+export type Workspace = { root: string; tree: FsNode[]; document?: DocumentData | null; truncated?: boolean };
+export type StartupState = {
+  preferences: Preferences;
+  workspace: { root: string };
+  requests: OpenFileRequest[];
+  theme: 'light' | 'dark';
+  systemLanguage?: 'zh-CN' | 'en';
+  lastDocument?: StartupDocument | null;
+  startupFlow?: StartupFlow;
+  startupPreview?: DocumentPreview;
+  startupLoadingName?: string;
+};
+export type DocumentBodyProgress = (name: string) => void;
+export type DocumentSiblings = { directory: string | null; items: FsNode[]; truncated: boolean };
+export type OpenFileRequest = { id: string; path: string; name: string; previewEligible?: boolean };
+import type { Preferences, PreferenceSection } from './preferences';
+export type MenuAction = 'new' | 'open' | 'folder' | 'save' | 'save-as' | 'export-html' | 'export-pdf' | 'find' | 'source' | 'focus' | 'theme' | 'close-request' | 'preferences' | 'print' | 'revert' | 'reveal' | 'copy-markdown' | 'copy-html' | 'paste-plain' | 'delete-selection' | 'find-next' | 'find-previous' | 'replace' | 'select-line' | 'select-word' | 'select-all' | 'jump-top' | 'jump-bottom' | 'sidebar' | 'outline' | 'typewriter' | 'show-toolbar' | 'show-statusbar' | 'copy-path' | 'quick-reference' | 'about' | 'clear-recents' | `heading:${number}` | `paragraph:${string}` | `format:${string}` | `theme:${string}` | `recent:${string}`;
+export type NativeState = { source: boolean; focus: boolean; sidebar: boolean; outline: boolean; dirty: boolean; format: string[]; heading: number; editorFocused?: boolean };
+export type SettingsMenuAction = 'always-on-top' | 'spellcheck' | 'help' | 'check-update' | 'copy-auto' | 'cut-auto' | `preferences:${PreferenceSection}`;
+export type InkstoneAPI = PresentationHost & Partial<NativeBridge> & {
+  getOpenRequests(): Promise<OpenFileRequest[]>;
+  openRequestedFile(id: string, onBody?: DocumentBodyProgress, onSegment?: Continuation['onSegment']): Promise<DocumentData>;
+  dismissOpenRequest(id: string): Promise<void>;
+  onOpenRequestsChanged(callback: () => void): () => void;
+  getWorkspace(onRead?: () => void): Promise<Workspace>;
+  getStartupState?(): Promise<StartupState>;
+  getWorkspaceTree?(): Promise<Workspace>;
+  restoreLastDocument?(onRead?: () => void, onBody?: DocumentBodyProgress, onSegment?: Continuation['onSegment']): Promise<DocumentData | null>;
+  shellPainted?(): void;
+  getPreferences(): Promise<Preferences>;
+  getSystemUiLanguage?(): Promise<string>;
+  savePreferences(patch: Partial<Preferences>): Promise<Preferences>;
+  resetPreferences(): Promise<Preferences>;
+  syncMenuState(state: NativeState): void;
+  openRecentFile(path: string, onBody?: DocumentBodyProgress): Promise<DocumentData>;
+  revealFile(path: string): Promise<void>;
+  writeClipboard(input: { text: string; html?: string }): Promise<void>;
+  readClipboard(): Promise<string>;
+  getReference(): Promise<string>;
+  resolveImage(input: { documentPath: string | null; src: string }): Promise<string | null>;
+  chooseWorkspace(onRead?: () => void): Promise<(Workspace & { selection?: string }) | null>;
+  commitWorkspaceSelection?(selection: string, currentPath: string | null): Promise<void>;
+  refreshWorkspace(): Promise<Workspace>;
+  openFile(onRead?: () => void): Promise<DocumentData | null>;
+  openFileProgressively?(onRead: () => void, onBody?: DocumentBodyProgress): Promise<{ kind: 'full'; document: DocumentData } | { kind: 'preview'; document: DocumentPreview } | null>;
+  readFile(path: string, encoding?: string, onBody?: DocumentBodyProgress, continuation?: Continuation): Promise<DocumentData>;
+  readDocumentPreview?(input: { path?: string; requestId?: string; displayedPath?: string }): Promise<DocumentPreview | null>;
+  getDocumentView?(path: string): Promise<DocumentViewState | null>;
+  setDocumentView?(path: string, state: DocumentViewState): Promise<void>;
+  listDocumentSiblings?(path: string | null, sequence: number): Promise<DocumentSiblings>;
+  openSiblingDocument?(currentPath: string, path: string, onBody?: DocumentBodyProgress): Promise<DocumentData>;
+  saveFile(input: { path: string | null; markdown: string; saveAs?: boolean; expectedRevision?: string; encoding?: string; generation?: number; sequence?: number }): Promise<DocumentData | null>;
+  createFile(input: { name: string; markdown: string }): Promise<{ document: DocumentData; workspace: Workspace }>;
+  exportFile(input: { format: 'html' | 'pdf' | 'print'; title: string; html: string; stylesheet?: string; lang?: string }): Promise<{ path: string } | null>;
+  confirmUnsaved(input: { name: string }): Promise<'save' | 'discard' | 'cancel'>;
+  pickImage(input?: { documentPath: string | null }): Promise<{ src: string; alt: string } | null>;
+  setDirty(input: { dirty: boolean; name: string }): void;
+  onMenuAction(callback: (action: MenuAction | SettingsMenuAction) => void): () => void;
+  finishClose(input?: { generation: number; sequence: number; path: string | null; revision: string; view: DocumentViewState | null; discarded: boolean }): void | Promise<void>;
+};
+declare global { interface Window { inkstone?: InkstoneAPI } }
