@@ -1,18 +1,34 @@
-<p align="center"><a href="README.md">简体中文</a> · <strong>English</strong></p>
-
-<p align="center"><img src="docs/media/cover.jpg" alt="Inkstone, a Markdown reader and editor for Windows" width="100%"></p>
-
-<h1 align="center">Inkstone</h1>
-<p align="center"><strong>Markdown, ready to read.</strong><br>Inkstone is a lightweight Markdown reader.<br>Quick to start, comfortable to read.</p>
+<p align="right"><a href="./README.md">简体中文</a> &nbsp;|&nbsp; <strong>English</strong></p>
 
 <p align="center">
-  <a href="https://github.com/zdboy-xhb-dev/inkstone/releases"><img alt="Version 0.3.8" src="https://img.shields.io/badge/Inkstone-v0.3.8-303F35?style=flat-square"></a>
-  <img alt="Windows x64" src="https://img.shields.io/badge/Windows-x64-0078D4?style=flat-square">
-  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-107C70?style=flat-square"></a>
+  <a href="https://zdboy-xhb-dev.github.io/inkstone/"><img src="./assets/inkstone.png" width="104" height="104" alt="Inkstone"></a>
+</p>
+
+<h1 align="center">Inkstone</h1>
+
+<h3 align="center">Markdown, ready to read.</h3>
+
+<p align="center">
+  <strong>A lightweight Markdown reader for Windows.</strong><br>
+  Quick to start, comfortable to read.<br>
+  Read and edit project docs and personal notes, even offline.
 </p>
 
 <p align="center">
-  <a href="https://zdboy-xhb-dev.github.io/inkstone/">Website</a> · <a href="https://github.com/zdboy-xhb-dev/inkstone/releases/download/v0.3.8/Inkstone_0.3.8_x64-setup.exe"><strong>Download for Windows</strong></a> · <a href="https://github.com/zdboy-xhb-dev/inkstone/releases/download/v0.3.8/Inkstone_0.3.8_x64-portable.zip">Portable ZIP</a> · <a href="USAGE.md">User guide (Chinese)</a> · <a href="https://github.com/zdboy-xhb-dev/inkstone/releases">Releases</a>
+  <a href="https://github.com/zdboy-xhb-dev/inkstone/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/zdboy-xhb-dev/inkstone?label=release&amp;color=107c70"></a>
+  <a href="https://github.com/zdboy-xhb-dev/inkstone/stargazers"><img alt="GitHub Stars" src="https://img.shields.io/github/stars/zdboy-xhb-dev/inkstone?label=stars&amp;color=30363d&amp;style=flat"></a>
+  <a href="./LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-30363d"></a>
+  <br>
+  <a href="https://github.com/zdboy-xhb-dev/inkstone/releases/download/v0.3.8/Inkstone_0.3.8_x64-setup.exe"><img alt="Download Windows x64 installer" src="https://img.shields.io/badge/Windows%20x64-Installer-0078d4"></a>
+  <a href="https://github.com/zdboy-xhb-dev/inkstone/releases/download/v0.3.8/Inkstone_0.3.8_x64-portable.zip"><img alt="Download portable ZIP for Windows x64" src="https://img.shields.io/badge/Portable-ZIP-107c70"></a>
+</p>
+
+<p align="center">
+  <a href="https://zdboy-xhb-dev.github.io/inkstone/">Website</a> ·
+  <a href="https://github.com/zdboy-xhb-dev/inkstone/releases/download/v0.3.8/Inkstone_0.3.8_x64-setup.exe"><strong>Download for Windows</strong></a> ·
+  <a href="https://github.com/zdboy-xhb-dev/inkstone/releases/download/v0.3.8/Inkstone_0.3.8_x64-portable.zip">Portable ZIP</a> ·
+  <a href="./USAGE.md">Guide (中文)</a> ·
+  <a href="https://github.com/zdboy-xhb-dev/inkstone/releases">Releases</a>
 </p>
 
 ## Read and edit Markdown in one place
