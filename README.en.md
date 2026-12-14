@@ -53,7 +53,7 @@ Reopen a TXT file to pick up where you left off.
 
 ## Download and install
 
-After installation, search for **Inkstone** or **墨页** in the Windows Start menu. The last step of the installer offers a desktop shortcut. To uninstall, use Windows Settings → Apps or run `uninstall.exe` in the installation folder.
+Select **Associate Markdown files (.md, etc.)** on the welcome page to register Inkstone for Markdown. This is off by default on a new installation. To change an existing Windows default, go to Settings → Apps → Default apps. After installation, search for **Inkstone** or **墨页** in the Windows Start menu. The last step of the installer offers a desktop shortcut. To uninstall, use Windows Settings → Apps or run `uninstall.exe` in the installation folder.
 
 | Windows x64 | Which one should I choose? |
 | --- | --- |

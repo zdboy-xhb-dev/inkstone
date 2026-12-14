@@ -11,7 +11,8 @@
 两个版本都需要 Windows x64 和 Microsoft Edge WebView2 Evergreen Runtime。运行时就绪后，墨页可离线使用。
 
 - **便携版**。解压 `Inkstone_0.38.1_x64-portable.zip`，双击 `Inkstone-win32-x64/Inkstone.exe`。如果系统缺少 WebView2，请先安装[微软提供的 Evergreen 运行时](https://developer.microsoft.com/microsoft-edge/webview2/)。离线电脑可使用提前下载的 x64 独立安装程序。
-- **安装版**。运行 `Inkstone_0.38.1_x64-setup.exe`，按简体中文或英文向导为当前用户安装。开始菜单中搜索「墨页」或「Inkstone」即可打开。安装完成时可勾选创建桌面快捷方式。安装包内含 WebView2 引导程序。系统缺少 WebView2 时，引导程序需要联网下载并静默安装运行时。安装包声明了 Markdown、TXT、HTML、Mermaid 与 XMind 文件类型，可在 Windows 中选择默认打开方式。
+- **关联 Markdown 文件**。安装向导首页可勾选此项，适用于 .md、.markdown、.mdown 和 .mkd。首次安装默认不勾选。重新运行安装程序时可取消勾选，移除墨页注册的关联。Windows 已指定其他默认应用时，可在「设置 → 应用 → 默认应用」里按扩展名更改。
+- **安装版**。运行 `Inkstone_0.38.1_x64-setup.exe`，按简体中文或英文向导为当前用户安装。开始菜单中搜索「墨页」或「Inkstone」即可打开。安装完成时可勾选创建桌面快捷方式。安装包内含 WebView2 引导程序。系统缺少 WebView2 时，引导程序需要联网下载并静默安装运行时。安装包还会注册 TXT、HTML、Mermaid 与 XMind 文件类型。
 
 便携版和安装版都使用 `%LOCALAPPDATA%\local.inkstone.tauri` 保存工作区记录、偏好和草稿。移动便携包文件夹不会一并迁移这些数据。
 

@@ -7,6 +7,7 @@ New-Item -ItemType Directory -Path "$fixture\Desktop","$fixture\Programs" | Out-
 Copy-Item -LiteralPath "$ReleaseDir\nsis\x64\utils.nsh","$ReleaseDir\Inkstone.exe" -Destination $fixture
 $hook = Get-Content "$PSScriptRoot\..\src-tauri\windows\webview2.nsh" -Raw
 $hook = $hook.Substring(0, $hook.IndexOf('; Input $R0'))
+$hook = $hook -replace '(?m)^[ \t]*!(?:include .*markdown\.nsh"|insertmacro Inkstone(?:Apply|Remove)Markdown)\r?$', ''
 # NSIS relaunches the uninstaller from TEMP. Only INSTDIR stays stable.
 $hook = $hook.Replace('$DESKTOP', '$INSTDIR\Desktop').Replace('$SMPROGRAMS', '$INSTDIR\Programs')
 $hook = $hook.Replace('Function .onGUIEnd', 'Function FinishDesktop')

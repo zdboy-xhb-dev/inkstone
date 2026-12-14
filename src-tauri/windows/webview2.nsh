@@ -1,4 +1,5 @@
 ; SPDX-License-Identifier: MIT
+!include "${__FILEDIR__}\markdown.nsh"
 ; Keep the product ID and executable stable for upgrades. Only the shell label
 ; is bilingual so Windows Search can find the reader under either name.
 !define INKSTONE_LINK "墨页 Inkstone.lnk"
@@ -51,7 +52,7 @@ FunctionEnd
   ; Keep the registered uninstall.exe and provide the same uninstaller by
   ; its Chinese name for users browsing the installation directory.
   WriteUninstaller "$INSTDIR\卸载墨页.exe"
-  WriteRegStr SHCTX "Software\Classes\Markdown 文稿\DefaultIcon" "" '$\"$INSTDIR\${MAINBINARYNAME}.exe$\",-32514'
+  !insertmacro InkstoneApplyMarkdown
   ${If} $NoShortcutMode != 1
     StrCpy $InkstoneInstalledExe "$INSTDIR\${MAINBINARYNAME}.exe"
     !insertmacro InkstoneInstallLink "$SMPROGRAMS"
@@ -69,6 +70,7 @@ FunctionEnd
   ; The template first attempts removal before this hook. Only remove if empty.
   RMDir "$INSTDIR"
   ${If} $UpdateMode != 1
+    !insertmacro InkstoneRemoveMarkdown
     !insertmacro InkstoneRemoveOwned "$SMPROGRAMS\${INKSTONE_LINK}" "$INSTDIR\${MAINBINARYNAME}.exe"
     !insertmacro InkstoneRemoveOwned "$DESKTOP\${INKSTONE_LINK}" "$INSTDIR\${MAINBINARYNAME}.exe"
     ClearErrors

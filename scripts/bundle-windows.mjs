@@ -82,6 +82,7 @@ for (const file of ['package.json', 'assets/inkstone.ico', 'assets/inkstone.png'
 cpSync(join(root, 'src-tauri/examples'), join(project, 'src-tauri/examples'), { recursive: true });
 copy(config, join(project, 'src-tauri/tauri.conf.json'));
 copy(hook, join(project, 'src-tauri/windows/webview2.nsh'));
+copy(join(overlay, 'src-tauri/windows/markdown.nsh'), join(project, 'src-tauri/windows/markdown.nsh'));
 copy(notices, join(project, 'THIRD_PARTY_NOTICES.txt'));
 copy(exe, join(release, 'Inkstone.exe'));
 const msName = 'MicrosoftEdgeWebview2Setup.exe';
