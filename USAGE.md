@@ -1,4 +1,4 @@
-# 墨页 Inkstone 0.38.1 · Windows x64
+# 墨页 Inkstone 0.38.2 · Windows x64
 
 墨页是一款启动快、读起来舒服的 Windows Markdown 阅读器。字号、行距和页宽都能调，也能离线编辑。点击大纲中的标题就能跳到对应章节。写作时按 Ctrl + / 切换源码与排版视图。无需注册，离线可用。
 
@@ -10,9 +10,9 @@
 
 两个版本都需要 Windows x64 和 Microsoft Edge WebView2 Evergreen Runtime。运行时就绪后，墨页可离线使用。
 
-- **便携版**。解压 `Inkstone_0.38.1_x64-portable.zip`，双击 `Inkstone-win32-x64/Inkstone.exe`。如果系统缺少 WebView2，请先安装[微软提供的 Evergreen 运行时](https://developer.microsoft.com/microsoft-edge/webview2/)。离线电脑可使用提前下载的 x64 独立安装程序。
-- **关联 Markdown 文件**。安装向导首页可勾选此项，适用于 .md、.markdown、.mdown 和 .mkd。首次安装默认不勾选。重新运行安装程序时可取消勾选，移除墨页注册的关联。Windows 已指定其他默认应用时，可在「设置 → 应用 → 默认应用」里按扩展名更改。
-- **安装版**。运行 `Inkstone_0.38.1_x64-setup.exe`，按简体中文或英文向导为当前用户安装。开始菜单中搜索「墨页」或「Inkstone」即可打开。安装完成时可勾选创建桌面快捷方式。安装包内含 WebView2 引导程序。系统缺少 WebView2 时，引导程序需要联网下载并静默安装运行时。安装包还会注册 TXT、HTML、Mermaid 与 XMind 文件类型。
+- **便携版**。解压 `Inkstone_0.38.2_x64-portable.zip`，双击 `Inkstone-win32-x64/Inkstone.exe`。如果系统缺少 WebView2，请先安装[微软提供的 Evergreen 运行时](https://developer.microsoft.com/microsoft-edge/webview2/)。离线电脑可使用提前下载的 x64 独立安装程序。
+- **文件关联**。安装向导首页可分别勾选 Markdown（.md、.markdown、.mdown、.mkd）和纯文本（.txt）。首次安装时两项默认均不勾选。重新运行安装程序时可取消勾选，移除墨页注册的关联。Windows 已指定其他默认应用时，可在「设置 → 应用 → 默认应用」里按扩展名更改。
+- **安装版**。运行 `Inkstone_0.38.2_x64-setup.exe`，按简体中文或英文向导为当前用户安装。开始菜单中搜索「墨页」或「Inkstone」即可打开。安装完成时可勾选创建桌面快捷方式。安装包内含 WebView2 引导程序。系统缺少 WebView2 时，引导程序需要联网下载并静默安装运行时。安装包还会注册 HTML、Mermaid 与 XMind 文件类型。
 
 便携版和安装版都使用 `%LOCALAPPDATA%\local.inkstone.tauri` 保存工作区记录、偏好和草稿。移动便携包文件夹不会一并迁移这些数据。
 
@@ -43,7 +43,7 @@ npm ci
 node scripts/verify-tauri-release.mjs
 ```
 
-验证会构建当前源码，运行前端和 Rust 回归并解包核对便携 ZIP 与 NSIS 中的应用内容。解包后的正式版使用隔离文稿验收源码与排版切换、混合稿 HTML/PDF、公式和图表、XMind、50 MiB TXT、外部打开队列及 Windows 打印取消。QA 宿主还覆盖草稿恢复、完整偏好、双向 Tab、九种编码、当前目录切换和中英文界面，以及完整的桌面、菜单和长文大纲用例。打印取消验收需要 Windows 打印服务和可用的默认打印机。命令日志写入 `test-results/tauri-release-*`。首份产物进入 `release/0.38.1/`，后续通过的构建使用 `release/0.38.1-<验收编号>/`，具体路径见命令输出。失败时验证以非零状态退出。
+验证会构建当前源码，运行前端和 Rust 回归并解包核对便携 ZIP 与 NSIS 中的应用内容。解包后的正式版使用隔离文稿验收源码与排版切换、混合稿 HTML/PDF、公式和图表、XMind、50 MiB TXT、外部打开队列及 Windows 打印取消。QA 宿主还覆盖草稿恢复、完整偏好、双向 Tab、九种编码、当前目录切换和中英文界面，以及完整的桌面、菜单和长文大纲用例。打印取消验收需要 Windows 打印服务和可用的默认打印机。命令日志写入 `test-results/tauri-release-*`。首份产物进入 `release/0.38.2/`，后续通过的构建使用 `release/0.38.2-<验收编号>/`，具体路径见命令输出。失败时验证以非零状态退出。
 
 单独复跑宿主回归时，先运行 `npm run build`，再在 x64 Native Tools 命令行构建 QA 版本。测试只启动和关闭本次创建的进程。
 
@@ -52,7 +52,7 @@ cargo build --manifest-path src-tauri/Cargo.toml --locked --features custom-prot
 node src-tauri/tests/windows-host.mjs src-tauri/target/debug/inkstone.exe
 node tests/tauri-txt-reader.mjs src-tauri/target/debug/inkstone.exe
 node tests/tauri-recovery.mjs src-tauri/target/debug/inkstone.exe
-node tests/tauri-production.mjs release/0.38.1/Inkstone-win32-x64/Inkstone.exe
+node tests/tauri-production.mjs release/0.38.2/Inkstone-win32-x64/Inkstone.exe
 ```
 
 开源声明随包分发。依赖变动后，核对依赖包内的许可证及 `scripts/licenses/` 中的补充原文，运行 `node scripts/release-notices.mjs` 更新第三方声明，再运行 `node scripts/release-notices.mjs --check` 检查结果。

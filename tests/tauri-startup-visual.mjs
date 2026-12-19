@@ -71,7 +71,7 @@ function usage() {
     '  --help                   显示本帮助',
     '',
     '发版门禁单 EXE 示例：',
-    '  node tests/tauri-startup-visual.mjs release/0.38.1/Inkstone-win32-x64/Inkstone.exe \\',
+    '  node tests/tauri-startup-visual.mjs release/0.38.2/Inkstone-win32-x64/Inkstone.exe \\',
     '    --output test-results/startup-visual-gate --runs 3 --scenarios cold-md,warm --no-typing',
     '',
     '冷启动 Markdown / TXT / 真实键入分开跑：',

@@ -17,14 +17,14 @@
   <a href="https://github.com/zdboy-xhb-dev/inkstone/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/zdboy-xhb-dev/inkstone?label=release&amp;color=107c70"></a>
   <a href="./LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-30363d"></a>
   <br>
-  <a href="https://github.com/zdboy-xhb-dev/inkstone/releases/download/v0.38.1/Inkstone_0.38.1_x64-setup.exe"><img alt="Download Windows x64 installer" src="https://img.shields.io/badge/Windows%20x64-Installer-0078d4"></a>
-  <a href="https://github.com/zdboy-xhb-dev/inkstone/releases/download/v0.38.1/Inkstone_0.38.1_x64-portable.zip"><img alt="Download portable ZIP for Windows x64" src="https://img.shields.io/badge/Portable-ZIP-107c70"></a>
+  <a href="https://github.com/zdboy-xhb-dev/inkstone/releases/download/v0.38.2/Inkstone_0.38.2_x64-setup.exe"><img alt="Download Windows x64 installer" src="https://img.shields.io/badge/Windows%20x64-Installer-0078d4"></a>
+  <a href="https://github.com/zdboy-xhb-dev/inkstone/releases/download/v0.38.2/Inkstone_0.38.2_x64-portable.zip"><img alt="Download portable ZIP for Windows x64" src="https://img.shields.io/badge/Portable-ZIP-107c70"></a>
 </p>
 
 <p align="center">
   <a href="https://zdboy-xhb-dev.github.io/inkstone/">Website</a> ·
-  <a href="https://github.com/zdboy-xhb-dev/inkstone/releases/download/v0.38.1/Inkstone_0.38.1_x64-setup.exe"><strong>Download for Windows</strong></a> ·
-  <a href="https://github.com/zdboy-xhb-dev/inkstone/releases/download/v0.38.1/Inkstone_0.38.1_x64-portable.zip">Portable ZIP</a> ·
+  <a href="https://github.com/zdboy-xhb-dev/inkstone/releases/download/v0.38.2/Inkstone_0.38.2_x64-setup.exe"><strong>Download for Windows</strong></a> ·
+  <a href="https://github.com/zdboy-xhb-dev/inkstone/releases/download/v0.38.2/Inkstone_0.38.2_x64-portable.zip">Portable ZIP</a> ·
   <a href="./USAGE.md">Guide (中文)</a> ·
   <a href="https://github.com/zdboy-xhb-dev/inkstone/releases">Releases</a>
 </p>
@@ -53,12 +53,12 @@ Reopen a TXT file to pick up where you left off.
 
 ## Download and install
 
-Select **Associate Markdown files (.md, etc.)** on the welcome page to register Inkstone for Markdown. This is off by default on a new installation. To change an existing Windows default, go to Settings → Apps → Default apps. After installation, search for **Inkstone** or **墨页** in the Windows Start menu. The last step of the installer offers a desktop shortcut. To uninstall, use Windows Settings → Apps or run `uninstall.exe` in the installation folder.
+On the welcome page, select Markdown (.md, .markdown, .mdown, .mkd) and plain text (.txt) independently. Both options are unchecked on a new installation. To change an existing Windows default, go to Settings → Apps → Default apps. After installation, search for **Inkstone** or **墨页** in the Windows Start menu. The last step of the installer offers a desktop shortcut. To uninstall, use Windows Settings → Apps or run `uninstall.exe` in the installation folder.
 
 | Windows x64 | Which one should I choose? |
 | --- | --- |
-| [Installer (EXE)](https://github.com/zdboy-xhb-dev/inkstone/releases/download/v0.38.1/Inkstone_0.38.1_x64-setup.exe) | Recommended for first-time users. Installs for your Windows account and downloads WebView2 if needed. |
-| [Portable ZIP](https://github.com/zdboy-xhb-dev/inkstone/releases/download/v0.38.1/Inkstone_0.38.1_x64-portable.zip) | If you already have WebView2, extract the entire archive and run `Inkstone-win32-x64/Inkstone.exe`. |
+| [Installer (EXE)](https://github.com/zdboy-xhb-dev/inkstone/releases/download/v0.38.2/Inkstone_0.38.2_x64-setup.exe) | Recommended for first-time users. Installs for your Windows account and downloads WebView2 if needed. |
+| [Portable ZIP](https://github.com/zdboy-xhb-dev/inkstone/releases/download/v0.38.2/Inkstone_0.38.2_x64-portable.zip) | If you already have WebView2, extract the entire archive and run `Inkstone-win32-x64/Inkstone.exe`. |
 
 Both editions require [Microsoft Edge WebView2](https://developer.microsoft.com/en-us/microsoft-edge/webview2/#download-section). Preferences, reading positions, and drafts stay in your Windows user profile when you move the portable folder.
 
@@ -67,10 +67,10 @@ Inkstone can follow your system language. To switch from Chinese to English, pre
 <details>
 <summary>How do I verify my download?</summary>
 
-The Windows binaries for 0.38.1 are unsigned. Compare the SHA-256 hash with the [published checksums](https://github.com/zdboy-xhb-dev/inkstone/releases/download/v0.38.1/SHA256SUMS.txt). Do not run a file if its source is unclear or its hash differs.
+The Windows binaries for 0.38.2 are unsigned. Compare the SHA-256 hash with the [published checksums](https://github.com/zdboy-xhb-dev/inkstone/releases/download/v0.38.2/SHA256SUMS.txt). Do not run a file if its source is unclear or its hash differs.
 
 ```powershell
-Get-FileHash .\Inkstone_0.38.1_x64-setup.exe -Algorithm SHA256
+Get-FileHash .\Inkstone_0.38.2_x64-setup.exe -Algorithm SHA256
 ```
 
 </details>

@@ -1,7 +1,7 @@
 name: Inkstone CI
 on:
   push:
-    branches: [main, ci/windows-build]
+    branches: [main]
     tags: ['v*']
   pull_request:
     branches: [main]
@@ -104,3 +104,56 @@ jobs:
             Write-Output "::error::$summary"
             exit 1
           }
+
+  installer:
+    needs: windows
+    runs-on: windows-2022
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          name: Inkstone-windows-x64-${{ github.sha }}
+          path: release
+      - name: Test all four association combinations and uninstall
+        env:
+          TEST_RUNNER: ${{ runner.environment }}
+        run: |
+          try {
+            ./tests/installer-associations.ps1 -Installer (Get-Item release/*-setup.exe).FullName
+          } catch {
+            Write-Output "::error::$($_.Exception.Message) $($_.ScriptStackTrace -replace '\r?\n',' ')"
+            throw
+          }
+
+  publish:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: [web, smoke, installer]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          name: Inkstone-windows-x64-${{ github.sha }}
+          path: release
+      - name: Publish tested Windows packages and source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version=$(jq -r .version package.json)
+          test "$GITHUB_REF_NAME" = "v$version"
+          base="Inkstone_${version}"
+          git archive --format=zip --prefix="inkstone-$version/" -o "release/${base}_source.zip" HEAD
+          cd release
+          sha256sum -c SHA256SUMS.txt
+          sha256sum "${base}_source.zip" >> SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "墨页 Inkstone $version · Windows x64" \
+            --notes-file "../docs/releases/$version.md" \
+            "${base}_x64-setup.exe" "${base}_x64-portable.zip" "${base}_source.zip" SHA256SUMS.txt
