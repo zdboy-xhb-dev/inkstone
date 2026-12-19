@@ -65,7 +65,7 @@ jobs:
           Get-FileHash "release/$base-setup.exe", "release/$base-portable.zip" -Algorithm SHA256 |
             ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" } |
             Set-Content release/SHA256SUMS.txt -Encoding ascii
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: Inkstone-windows-x64-${{ github.sha }}
           path: |
@@ -86,7 +86,7 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 24
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v7
         with:
           name: Inkstone-windows-x64-${{ github.sha }}
           path: release
