@@ -1,0 +1,81 @@
+name: Inkstone CI
+on:
+  push:
+    branches: [main, ci/windows-build]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: inkstone-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --registry=https://registry.npmjs.org/ --replace-registry-host=always --no-audit
+      - run: npm run build
+      - name: Test in the runner's Chrome
+        run: |
+          export INKSTONE_TEST_BROWSER="$(command -v google-chrome)"
+          test -x "$INKSTONE_TEST_BROWSER"
+          export INKSTONE_TEST_CHROMIUM="$INKSTONE_TEST_BROWSER"
+          npm test
+          node tests/app-editor.mjs
+
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --registry=https://registry.npmjs.org/ --replace-registry-host=always --no-audit
+      - run: rustup default stable-x86_64-pc-windows-msvc
+      - name: Build unsigned Windows x64 app and NSIS installer
+        run: npm run tauri -- build --target x86_64-pc-windows-msvc --features native-startup --bundles nsis --ci --no-sign --no-binary-patching -- --locked
+      - name: Package portable app and compute checksums
+        run: |
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          $base = "Inkstone_${version}_x64"
+          $build = 'src-tauri/target/x86_64-pc-windows-msvc/release'
+          $dir = 'release/Inkstone-win32-x64'
+          New-Item -ItemType Directory -Path $dir -Force
+          Copy-Item "$build/Inkstone.exe", LICENSE, THIRD_PARTY_NOTICES.txt $dir
+          Copy-Item USAGE.md "$dir/README.md"
+          Copy-Item "$build/bundle/nsis/$base-setup.exe" release/
+          Compress-Archive -Path $dir -DestinationPath "release/$base-portable.zip"
+          Get-FileHash "release/$base-setup.exe", "release/$base-portable.zip" -Algorithm SHA256 |
+            ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" } |
+            Set-Content release/SHA256SUMS.txt -Encoding ascii
+      - name: Run packaged Inkstone in WebView2
+        timeout-minutes: 5
+        run: |
+          Expand-Archive release/*-portable.zip -DestinationPath smoke
+          node tests/tauri-production.mjs smoke/Inkstone-win32-x64/Inkstone.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Inkstone-windows-x64-${{ github.sha }}
+          path: |
+            release/*-setup.exe
+            release/*-portable.zip
+            release/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 14
