@@ -33,8 +33,16 @@ jobs:
           export INKSTONE_TEST_BROWSER="$(command -v google-chrome)"
           test -x "$INKSTONE_TEST_BROWSER"
           export INKSTONE_TEST_CHROMIUM="$INKSTONE_TEST_BROWSER"
-          npm test
-          node tests/app-editor.mjs
+          # Browser suites measure UI response times and need an uncontended runner.
+          set -o pipefail
+          if ! node --test --test-concurrency=1 --test-reporter=tap tests/*.test.cjs tests/*.test.mjs 2>&1 | tee "$RUNNER_TEMP/tests.tap"; then
+            echo "::error::$(grep -m1 -A20 -E 'not ok|^Error:' "$RUNNER_TEMP/tests.tap" | tr '\n' ' ')"
+            exit 1
+          fi
+          if ! node tests/app-editor.mjs 2>&1 | tee "$RUNNER_TEMP/editor.log"; then
+            echo "::error::$(tail -30 "$RUNNER_TEMP/editor.log" | tr '\n' ' ')"
+            exit 1
+          fi
 
   windows:
     runs-on: windows-2022
