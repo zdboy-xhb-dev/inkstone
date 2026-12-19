@@ -19,6 +19,11 @@ public static class Wizard {
     [DllImport("user32.dll", CharSet=CharSet.Unicode)] static extern int GetClassName(IntPtr h,StringBuilder b,int n);
     [DllImport("user32.dll", CharSet=CharSet.Unicode)] static extern IntPtr SendMessage(IntPtr h,int msg,int w,StringBuilder l);
     [DllImport("user32.dll")] static extern bool PostMessage(IntPtr h,int msg,int w,int l);
+    [DllImport("user32.dll")] public static extern IntPtr GetLastActivePopup(IntPtr h);
+    [DllImport("user32.dll")] static extern bool PostMessage(IntPtr h,int msg,int w,IntPtr l);
+    public static void Next(IntPtr dialog,IntPtr button) {
+        if (!PostMessage(dialog, 0x111, 1, button)) throw new Exception("Cannot advance wizard");
+    }
     public static string Text(IntPtr h) {
         var b = new StringBuilder(256);
         SendMessage(h, 13, b.Capacity, b);
@@ -47,7 +52,10 @@ function Wait-Until($condition, $description) {
         Start-Sleep -Milliseconds 200
         if (& $condition) { return }
     } while ((Get-Date) -lt $limit)
-    throw "Timed out waiting for $description"
+    $process.Refresh()
+    $dialog = [Wizard]::GetLastActivePopup($process.MainWindowHandle)
+    $labels = [Wizard]::Buttons($dialog) | ForEach-Object { [Wizard]::Text($_) }
+    throw "Timed out waiting for $description. $([Wizard]::Text($dialog)) buttons: $labels. History: $history"
 }
 
 $classes = 'HKEY_CURRENT_USER\Software\Classes'
@@ -89,17 +97,20 @@ foreach ($mask in 0,1,2,3) {
         }
     }
     # NSIS uses IDOK for Next, I Agree, Install and Finish.
-    $next = [Wizard]::GetDlgItem($window, 1)
+    $history = [System.Collections.Generic.HashSet[string]]::new()
     Wait-Until {
         if ($process.HasExited) { return $true }
-        if ([Wizard]::IsWindowEnabled($next)) {
+        $next = [Wizard]::GetDlgItem($window, 1)
+        $enabled = [Wizard]::IsWindowEnabled($next)
+        [void]$history.Add("$([Wizard]::Text($window)) / $([Wizard]::Text($next)) enabled=$enabled")
+        if ($enabled -and [Wizard]::IsWindowEnabled($window)) {
             if (Test-Path "$dir\uninstall.exe") {
                 foreach ($button in [Wizard]::Buttons($window)) {
                     if ([Wizard]::Checked($button)) { [Wizard]::Click($button) }
                 }
                 Start-Sleep -Milliseconds 200
             }
-            [Wizard]::Click($next)
+            [Wizard]::Next($window, $next)
             Start-Sleep -Milliseconds 500
         }
         return $false
