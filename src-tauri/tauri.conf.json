@@ -2,7 +2,7 @@
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Inkstone",
   "mainBinaryName": "Inkstone",
-  "version": "0.38.1",
+  "version": "0.38.2",
   "identifier": "local.inkstone.tauri",
   "build": {
     "beforeDevCommand": "npm run dev",
@@ -28,7 +28,6 @@
     "resources": { "../LICENSE": "LICENSE", "../THIRD_PARTY_NOTICES.txt": "THIRD_PARTY_NOTICES.txt" },
     "shortDescription": "墨页 Inkstone · 启动快、阅读舒适的 Markdown 阅读器",
     "fileAssociations": [
-      { "ext": ["txt"], "name": "纯文本文稿", "role": "Editor" },
       { "ext": ["html", "htm"], "name": "HTML 文稿", "role": "Editor" },
       { "ext": ["mmd", "mermaid"], "name": "Mermaid 图表", "role": "Editor" },
       { "ext": ["xmind"], "name": "XMind 工作簿", "role": "Viewer" }

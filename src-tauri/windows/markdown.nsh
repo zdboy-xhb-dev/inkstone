@@ -4,89 +4,102 @@
 !include nsDialogs.nsh
 !define INKSTONE_MD_CLASS "Markdown 文稿"
 !define INKSTONE_CLASSES "Software\Classes"
+!define INKSTONE_TXT_CLASS "纯文本文稿"
 Var InkstoneMdChoice
+Var InkstoneTxtChoice
 Var InkstoneMdBox
+Var InkstoneTxtBox
 
-!define MUI_PAGE_CUSTOMFUNCTION_SHOW InkstoneShowMarkdownChoice
-Function InkstoneShowMarkdownChoice
-  ${If} $InkstoneMdChoice == ""
-    StrCpy $InkstoneMdChoice 0
-    ReadRegStr $R0 HKCU "${INKSTONE_CLASSES}\.md" ""
-    ReadRegStr $R1 HKCU "${INKSTONE_CLASSES}\${INKSTONE_MD_CLASS}\shell\open\command" ""
-    ${If} $R0 == "${INKSTONE_MD_CLASS}"
+!macro InkstoneChoice ext class choice box y zh en
+  ${If} ${choice} == ""
+    StrCpy ${choice} 0
+    ReadRegStr $R0 HKCU "${INKSTONE_CLASSES}\.${ext}" ""
+    ReadRegStr $R1 HKCU "${INKSTONE_CLASSES}\${class}\shell\open\command" ""
+    ${If} $R0 == "${class}"
     ${AndIf} $R1 == '$\"$INSTDIR\Inkstone.exe$\" $\"%1$\"'
-      StrCpy $InkstoneMdChoice 1
+      StrCpy ${choice} 1
     ${EndIf}
   ${EndIf}
   ${If} $LANGUAGE = 2052
-    StrCpy $R0 "关联 Markdown 文件（.md 等）"
+    StrCpy $R0 "${zh}"
   ${Else}
-    StrCpy $R0 "Associate Markdown files (.md, etc.)"
+    StrCpy $R0 "${en}"
   ${EndIf}
-  ${NSD_CreateCheckbox} 120u 175u 195u 14u "$R0"
-  Pop $InkstoneMdBox
-  SetCtlColors $InkstoneMdBox "" "FFFFFF"
-  ${NSD_SetState} $InkstoneMdBox $InkstoneMdChoice
-  ${NSD_OnClick} $InkstoneMdBox InkstoneMarkdownClicked
+  ${NSD_CreateCheckbox} 120u ${y} 195u 14u "$R0"
+  Pop ${box}
+  SetCtlColors ${box} "" "FFFFFF"
+  ${NSD_SetState} ${box} ${choice}
+  ${NSD_OnClick} ${box} InkstoneAssociationClicked
+!macroend
+
+!define MUI_PAGE_CUSTOMFUNCTION_SHOW InkstoneShowAssociations
+Function InkstoneShowAssociations
+  !insertmacro InkstoneChoice "md" "${INKSTONE_MD_CLASS}" $InkstoneMdChoice $InkstoneMdBox 157u "关联 Markdown 文件（.md 等）" "Associate Markdown files (.md, etc.)"
+  !insertmacro InkstoneChoice "txt" "${INKSTONE_TXT_CLASS}" $InkstoneTxtChoice $InkstoneTxtBox 175u "关联纯文本文件（.txt）" "Associate plain text files (.txt)"
 FunctionEnd
 
-Function InkstoneMarkdownClicked
+Function InkstoneAssociationClicked
   Pop $0
   ${NSD_GetState} $InkstoneMdBox $InkstoneMdChoice
+  ${NSD_GetState} $InkstoneTxtBox $InkstoneTxtChoice
 FunctionEnd
 
 ; Retain Tauri's previous ProgID and backup value so old installations can
 ; opt out too. Never edit Explorer's protected UserChoice.
-!macro InkstoneMarkdownExtension ext action
+!macro InkstoneExtension ext class action
   ReadRegStr $R0 HKCU "${INKSTONE_CLASSES}\.${ext}" ""
   !if "${action}" == "register"
-    ${If} $R0 != "${INKSTONE_MD_CLASS}"
-      WriteRegStr HKCU "${INKSTONE_CLASSES}\.${ext}" "${INKSTONE_MD_CLASS}_backup" "$R0"
-      WriteRegStr HKCU "${INKSTONE_CLASSES}\.${ext}" "" "${INKSTONE_MD_CLASS}"
+    ${If} $R0 != "${class}"
+      WriteRegStr HKCU "${INKSTONE_CLASSES}\.${ext}" "${class}_backup" "$R0"
+      WriteRegStr HKCU "${INKSTONE_CLASSES}\.${ext}" "" "${class}"
     ${EndIf}
-    WriteRegStr HKCU "${INKSTONE_CLASSES}\.${ext}\OpenWithProgids" "${INKSTONE_MD_CLASS}" ""
+    WriteRegStr HKCU "${INKSTONE_CLASSES}\.${ext}\OpenWithProgids" "${class}" ""
   !else
-    ${If} $R0 == "${INKSTONE_MD_CLASS}"
-      ReadRegStr $R1 HKCU "${INKSTONE_CLASSES}\.${ext}" "${INKSTONE_MD_CLASS}_backup"
+    ${If} $R0 == "${class}"
+      ReadRegStr $R1 HKCU "${INKSTONE_CLASSES}\.${ext}" "${class}_backup"
       ; Older installers sometimes backed up their own class on upgrade.
       ${If} $R1 == ""
-      ${OrIf} $R1 == "${INKSTONE_MD_CLASS}"
+      ${OrIf} $R1 == "${class}"
         DeleteRegValue HKCU "${INKSTONE_CLASSES}\.${ext}" ""
       ${Else}
         WriteRegStr HKCU "${INKSTONE_CLASSES}\.${ext}" "" "$R1"
       ${EndIf}
     ${EndIf}
-    DeleteRegValue HKCU "${INKSTONE_CLASSES}\.${ext}" "${INKSTONE_MD_CLASS}_backup"
-    DeleteRegValue HKCU "${INKSTONE_CLASSES}\.${ext}\OpenWithProgids" "${INKSTONE_MD_CLASS}"
+    DeleteRegValue HKCU "${INKSTONE_CLASSES}\.${ext}" "${class}_backup"
+    DeleteRegValue HKCU "${INKSTONE_CLASSES}\.${ext}\OpenWithProgids" "${class}"
     DeleteRegKey /ifempty HKCU "${INKSTONE_CLASSES}\.${ext}\OpenWithProgids"
     DeleteRegKey /ifempty HKCU "${INKSTONE_CLASSES}\.${ext}"
   !endif
 !macroend
 
-!macro InkstoneMarkdownExtensions action
-  !insertmacro InkstoneMarkdownExtension "md" "${action}"
-  !insertmacro InkstoneMarkdownExtension "markdown" "${action}"
-  !insertmacro InkstoneMarkdownExtension "mdown" "${action}"
-  !insertmacro InkstoneMarkdownExtension "mkd" "${action}"
+!macro InkstoneExtensions group action
+  !if "${group}" == "md"
+    !insertmacro InkstoneExtension "md" "${INKSTONE_MD_CLASS}" "${action}"
+    !insertmacro InkstoneExtension "markdown" "${INKSTONE_MD_CLASS}" "${action}"
+    !insertmacro InkstoneExtension "mdown" "${INKSTONE_MD_CLASS}" "${action}"
+    !insertmacro InkstoneExtension "mkd" "${INKSTONE_MD_CLASS}" "${action}"
+  !else
+    !insertmacro InkstoneExtension "txt" "${INKSTONE_TXT_CLASS}" "${action}"
+  !endif
   System::Call 'shell32::SHChangeNotify(i 0x08000000, i 0, p 0, p 0)'
   ClearErrors
 !macroend
 
-!macro InkstoneRemoveMarkdown
-  ReadRegStr $R2 HKCU "${INKSTONE_CLASSES}\${INKSTONE_MD_CLASS}\shell\open\command" ""
+!macro InkstoneRemoveGroup group class
+  ReadRegStr $R2 HKCU "${INKSTONE_CLASSES}\${class}\shell\open\command" ""
   ${If} $R2 == '$\"$INSTDIR\${MAINBINARYNAME}.exe$\" $\"%1$\"'
-    DeleteRegKey HKCU "${INKSTONE_CLASSES}\${INKSTONE_MD_CLASS}"
-    !insertmacro InkstoneMarkdownExtensions "remove"
+    DeleteRegKey HKCU "${INKSTONE_CLASSES}\${class}"
+    !insertmacro InkstoneExtensions "${group}" "remove"
   ${EndIf}
 !macroend
 
-!macro InkstoneApplyMarkdown
-  ${If} $InkstoneMdChoice == "1"
-    WriteRegStr HKCU "${INKSTONE_CLASSES}\${INKSTONE_MD_CLASS}" "" "${INKSTONE_MD_CLASS}"
-    WriteRegStr HKCU "${INKSTONE_CLASSES}\${INKSTONE_MD_CLASS}\DefaultIcon" "" '$\"$INSTDIR\${MAINBINARYNAME}.exe$\",-32514'
-    WriteRegStr HKCU "${INKSTONE_CLASSES}\${INKSTONE_MD_CLASS}\shell\open\command" "" '$\"$INSTDIR\${MAINBINARYNAME}.exe$\" $\"%1$\"'
-    !insertmacro InkstoneMarkdownExtensions "register"
-  ${ElseIf} $InkstoneMdChoice == "0"
-    !insertmacro InkstoneRemoveMarkdown
+!macro InkstoneApplyGroup group class choice
+  ${If} ${choice} == "1"
+    WriteRegStr HKCU "${INKSTONE_CLASSES}\${class}" "" "${class}"
+    WriteRegStr HKCU "${INKSTONE_CLASSES}\${class}\DefaultIcon" "" '$\"$INSTDIR\${MAINBINARYNAME}.exe$\",-32514'
+    WriteRegStr HKCU "${INKSTONE_CLASSES}\${class}\shell\open\command" "" '$\"$INSTDIR\${MAINBINARYNAME}.exe$\" $\"%1$\"'
+    !insertmacro InkstoneExtensions "${group}" "register"
+  ${ElseIf} ${choice} == "0"
+    !insertmacro InkstoneRemoveGroup "${group}" "${class}"
   ${EndIf}
 !macroend

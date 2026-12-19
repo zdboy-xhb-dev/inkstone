@@ -133,9 +133,9 @@ async function main() {
   assert.deepEqual(config.bundle.windows.nsis.languages, ['SimpChinese', 'English']);
   assert.equal(config.bundle.windows.nsis.installerHooks, 'windows/webview2.nsh');
   assert.ok(await pathExists(path.join(root, 'src-tauri', config.bundle.windows.nsis.installerHooks)));
-  assert.deepEqual(config.bundle.fileAssociations.flatMap(item => item.ext).sort(), ['html', 'htm', 'mermaid', 'mmd', 'txt', 'xmind'].sort());
+  assert.deepEqual(config.bundle.fileAssociations.flatMap(item => item.ext).sort(), ['html', 'htm', 'mermaid', 'mmd', 'xmind'].sort());
   const markdown = await fs.readFile(path.join(root, 'src-tauri/windows/markdown.nsh'), 'utf8');
-  assert.deepEqual([...markdown.matchAll(/!insertmacro InkstoneMarkdownExtension "([^"]+)"/g)].map(m => m[1]), ['md', 'markdown', 'mdown', 'mkd']);
+  assert.deepEqual([...markdown.matchAll(/!insertmacro InkstoneExtension "([^"]+)"/g)].map(m => m[1]), ['md', 'markdown', 'mdown', 'mkd', 'txt']);
   const api = pkg.dependencies['@tauri-apps/api'];
   const cli = pkg.devDependencies['@tauri-apps/cli'];
   const tauri = (await fs.readFile(path.join(root, 'src-tauri/Cargo.lock'), 'utf8')).match(/name = "tauri"\r?\nversion = "([^\"]+)"/)?.[1];

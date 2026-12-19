@@ -19,6 +19,11 @@ const workspace = path.join(root, '隔离文稿');
 const assets = path.join(workspace, '素材');
 const external = path.join(root, '外部文稿');
 await Promise.all([fs.mkdir(assets, { recursive: true }), fs.mkdir(external)]);
+await fs.mkdir(profile);
+// UI Automation below selects controls by their Simplified Chinese names.
+await fs.writeFile(path.join(profile, 'preferences.json'), JSON.stringify({
+  version: 1, preferences: { uiLanguage: 'zh-CN' },
+}));
 const mixed = '混合 验收.md';
 const mixedFile = path.join(workspace, mixed);
 const other = '外部 验收.md';
@@ -80,6 +85,9 @@ try {
   }
   assert.equal(ui('find', { name: '文稿编辑器' }), '文稿编辑器');
   ui('toggle', { name: '源码' });
+  // The source preview has the same accessible name while the document loads.
+  const sourceState = () => JSON.parse(ui('value', { name: 'Markdown 源码' }));
+  await until(() => sourceState().readOnly === false, '切换源码后编辑器仍为只读', 20000);
   ui('edit', { name: 'Markdown 源码', before, after });
   ui('invoke', { name: '保存' });
   const updated = original.replace(before, after);
@@ -87,7 +95,8 @@ try {
   assert.equal(ui('find', { name: '所有更改已保存' }), '所有更改已保存');
   await activate(other, external);
   await activate(mixed, workspace);
-  const reopened = JSON.parse(ui('value', { name: 'Markdown 源码' }));
+  await until(() => sourceState().readOnly === false, '重新打开后编辑器仍为只读', 20000);
+  const reopened = sourceState();
   assert.equal(reopened.text, updated);
   assert.equal(reopened.readOnly, false);
   assert.equal(await fs.readFile(mixedFile, 'utf8'), updated);

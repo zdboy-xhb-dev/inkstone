@@ -1,0 +1,167 @@
+name: Inkstone CI
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: inkstone-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --registry=https://registry.npmjs.org/ --replace-registry-host=always --no-audit
+      - run: npm run build
+      - name: Test in the runner's Chrome
+        run: |
+          export INKSTONE_TEST_BROWSER="$(command -v google-chrome)"
+          test -x "$INKSTONE_TEST_BROWSER"
+          export INKSTONE_TEST_CHROMIUM="$INKSTONE_TEST_BROWSER"
+          # Browser suites measure UI response times and need an uncontended runner.
+          set -o pipefail
+          if ! node --test --test-concurrency=1 --test-reporter=tap tests/*.test.cjs tests/*.test.mjs 2>&1 | tee "$RUNNER_TEMP/tests.tap"; then
+            echo "::error::$(grep -m1 -A20 -E 'not ok|^Error:' "$RUNNER_TEMP/tests.tap" | tr '\n' ' ')"
+            exit 1
+          fi
+          if ! node tests/app-editor.mjs 2>&1 | tee "$RUNNER_TEMP/editor.log"; then
+            echo "::error::$(tail -30 "$RUNNER_TEMP/editor.log" | tr '\n' ' ')"
+            exit 1
+          fi
+
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --registry=https://registry.npmjs.org/ --replace-registry-host=always --no-audit
+      - run: rustup default stable-x86_64-pc-windows-msvc
+      - name: Build unsigned Windows x64 app and NSIS installer
+        run: npm run tauri -- build --target x86_64-pc-windows-msvc --features native-startup --bundles nsis --ci --no-sign --no-binary-patching -- --locked
+      - name: Package portable app and compute checksums
+        run: |
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          $base = "Inkstone_${version}_x64"
+          $build = 'src-tauri/target/x86_64-pc-windows-msvc/release'
+          $dir = 'release/Inkstone-win32-x64'
+          New-Item -ItemType Directory -Path $dir -Force
+          Copy-Item "$build/Inkstone.exe", LICENSE, THIRD_PARTY_NOTICES.txt $dir
+          Copy-Item USAGE.md "$dir/README.md"
+          Copy-Item "$build/bundle/nsis/$base-setup.exe" release/
+          Compress-Archive -Path $dir -DestinationPath "release/$base-portable.zip"
+          Get-FileHash "release/$base-setup.exe", "release/$base-portable.zip" -Algorithm SHA256 |
+            ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" } |
+            Set-Content release/SHA256SUMS.txt -Encoding ascii
+      - uses: actions/upload-artifact@v6
+        with:
+          name: Inkstone-windows-x64-${{ github.sha }}
+          path: |
+            release/*-setup.exe
+            release/*-portable.zip
+            release/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 14
+
+  smoke:
+    needs: windows
+    runs-on: windows-2022
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v7
+        with:
+          name: Inkstone-windows-x64-${{ github.sha }}
+          path: release
+      - name: Verify checksums and run packaged Inkstone in WebView2
+        run: |
+          foreach ($line in Get-Content release/SHA256SUMS.txt) {
+            $hash, $file = $line -split '  ', 2
+            if ((Get-FileHash "release/$file").Hash -ne $hash) { throw "Checksum mismatch for $file" }
+          }
+          Expand-Archive release/*-portable.zip -DestinationPath smoke
+          node tests/tauri-production.mjs smoke/Inkstone-win32-x64/Inkstone.exe 2>&1 |
+            Tee-Object -Variable output
+          if ($LASTEXITCODE -ne 0) {
+            $summary = ($output | Select-Object -First 32) -join ' '
+            Write-Output "::error::$summary"
+            exit 1
+          }
+
+  installer:
+    needs: windows
+    runs-on: windows-2022
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          name: Inkstone-windows-x64-${{ github.sha }}
+          path: release
+      - name: Test all four association combinations and uninstall
+        env:
+          TEST_RUNNER: ${{ runner.environment }}
+        run: |
+          try {
+            ./tests/installer-associations.ps1 -Installer (Get-Item release/*-setup.exe).FullName
+          } catch {
+            Write-Output "::error::$($_.Exception.Message) $($_.ScriptStackTrace -replace '\r?\n',' ')"
+            throw
+          }
+
+  publish:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: [web, smoke, installer]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          name: Inkstone-windows-x64-${{ github.sha }}
+          path: release
+      - name: Publish tested Windows packages and source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version=$(jq -r .version package.json)
+          test "$GITHUB_REF_NAME" = "v$version"
+          base="Inkstone_${version}"
+          git archive --format=zip --prefix="inkstone-$version/" -o "release/${base}_source.zip" HEAD
+          cd release
+          sha256sum -c SHA256SUMS.txt
+          sha256sum "${base}_source.zip" >> SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "墨页 Inkstone $version · Windows x64" \
+            --notes-file "../docs/releases/$version.md" \
+            "${base}_x64-setup.exe" "${base}_x64-portable.zip" "${base}_source.zip" SHA256SUMS.txt

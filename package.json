@@ -1,7 +1,7 @@
 {
   "name": "inkstone-desktop",
   "productName": "Inkstone",
-  "version": "0.38.1",
+  "version": "0.38.2",
   "private": true,
   "description": "墨页是一款启动快、读起来舒服的 Windows Markdown 阅读器。字号、行距和页宽都能调，也能离线编辑。",
   "author": "Inkstone contributors",

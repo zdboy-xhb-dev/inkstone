@@ -52,7 +52,8 @@ FunctionEnd
   ; Keep the registered uninstall.exe and provide the same uninstaller by
   ; its Chinese name for users browsing the installation directory.
   WriteUninstaller "$INSTDIR\卸载墨页.exe"
-  !insertmacro InkstoneApplyMarkdown
+  !insertmacro InkstoneApplyGroup "md" "${INKSTONE_MD_CLASS}" $InkstoneMdChoice
+  !insertmacro InkstoneApplyGroup "txt" "${INKSTONE_TXT_CLASS}" $InkstoneTxtChoice
   ${If} $NoShortcutMode != 1
     StrCpy $InkstoneInstalledExe "$INSTDIR\${MAINBINARYNAME}.exe"
     !insertmacro InkstoneInstallLink "$SMPROGRAMS"
@@ -70,7 +71,8 @@ FunctionEnd
   ; The template first attempts removal before this hook. Only remove if empty.
   RMDir "$INSTDIR"
   ${If} $UpdateMode != 1
-    !insertmacro InkstoneRemoveMarkdown
+    !insertmacro InkstoneRemoveGroup "md" "${INKSTONE_MD_CLASS}"
+    !insertmacro InkstoneRemoveGroup "txt" "${INKSTONE_TXT_CLASS}"
     !insertmacro InkstoneRemoveOwned "$SMPROGRAMS\${INKSTONE_LINK}" "$INSTDIR\${MAINBINARYNAME}.exe"
     !insertmacro InkstoneRemoveOwned "$DESKTOP\${INKSTONE_LINK}" "$INSTDIR\${MAINBINARYNAME}.exe"
     ClearErrors
