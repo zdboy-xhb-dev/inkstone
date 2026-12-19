@@ -85,6 +85,9 @@ try {
   }
   assert.equal(ui('find', { name: '文稿编辑器' }), '文稿编辑器');
   ui('toggle', { name: '源码' });
+  // The source preview has the same accessible name while the document loads.
+  const sourceState = () => JSON.parse(ui('value', { name: 'Markdown 源码' }));
+  await until(() => sourceState().readOnly === false, '切换源码后编辑器仍为只读', 20000);
   ui('edit', { name: 'Markdown 源码', before, after });
   ui('invoke', { name: '保存' });
   const updated = original.replace(before, after);
@@ -92,7 +95,8 @@ try {
   assert.equal(ui('find', { name: '所有更改已保存' }), '所有更改已保存');
   await activate(other, external);
   await activate(mixed, workspace);
-  const reopened = JSON.parse(ui('value', { name: 'Markdown 源码' }));
+  await until(() => sourceState().readOnly === false, '重新打开后编辑器仍为只读', 20000);
+  const reopened = sourceState();
   assert.equal(reopened.text, updated);
   assert.equal(reopened.readOnly, false);
   assert.equal(await fs.readFile(mixedFile, 'utf8'), updated);
