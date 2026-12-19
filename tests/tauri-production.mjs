@@ -19,6 +19,10 @@ const workspace = path.join(root, '隔离文稿');
 const assets = path.join(workspace, '素材');
 const external = path.join(root, '外部文稿');
 await Promise.all([fs.mkdir(assets, { recursive: true }), fs.mkdir(external)]);
+// UI Automation below selects controls by their Simplified Chinese names.
+await fs.writeFile(path.join(profile, 'preferences.json'), JSON.stringify({
+  version: 1, preferences: { uiLanguage: 'zh-CN' },
+}));
 const mixed = '混合 验收.md';
 const mixedFile = path.join(workspace, mixed);
 const other = '外部 验收.md';

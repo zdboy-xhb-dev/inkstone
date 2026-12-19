@@ -65,11 +65,6 @@ jobs:
           Get-FileHash "release/$base-setup.exe", "release/$base-portable.zip" -Algorithm SHA256 |
             ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" } |
             Set-Content release/SHA256SUMS.txt -Encoding ascii
-      - name: Run packaged Inkstone in WebView2
-        timeout-minutes: 5
-        run: |
-          Expand-Archive release/*-portable.zip -DestinationPath smoke
-          node tests/tauri-production.mjs smoke/Inkstone-win32-x64/Inkstone.exe
       - uses: actions/upload-artifact@v4
         with:
           name: Inkstone-windows-x64-${{ github.sha }}
@@ -79,3 +74,33 @@ jobs:
             release/SHA256SUMS.txt
           if-no-files-found: error
           retention-days: 14
+
+  smoke:
+    needs: windows
+    runs-on: windows-2022
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v5
+        with:
+          name: Inkstone-windows-x64-${{ github.sha }}
+          path: release
+      - name: Verify checksums and run packaged Inkstone in WebView2
+        run: |
+          foreach ($line in Get-Content release/SHA256SUMS.txt) {
+            $hash, $file = $line -split '  ', 2
+            if ((Get-FileHash "release/$file").Hash -ne $hash) { throw "Checksum mismatch for $file" }
+          }
+          Expand-Archive release/*-portable.zip -DestinationPath smoke
+          node tests/tauri-production.mjs smoke/Inkstone-win32-x64/Inkstone.exe 2>&1 |
+            Tee-Object -Variable output
+          if ($LASTEXITCODE -ne 0) {
+            $summary = ($output | Select-Object -First 32) -join ' '
+            Write-Output "::error::$summary"
+            exit 1
+          }
