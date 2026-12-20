@@ -1,6 +1,6 @@
 [package]
 name = "inkstone"
-version = "0.38.2"
+version = "0.38.3"
 edition = "2021"
 license = "MIT"
 description = "A fast-starting Markdown reader for Windows with adjustable typography and offline editing."

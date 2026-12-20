@@ -76,6 +76,9 @@ using System.Runtime.InteropServices;
 using System.Text;
 
 public static class InkstoneWindows {
+    [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);
+    [DllImport("user32.dll")] public static extern void mouse_event(uint flags, uint dx, uint dy, uint data, UIntPtr extra);
+    [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
     private delegate bool Callback(IntPtr window, IntPtr data);
     [StructLayout(LayoutKind.Sequential)] public struct Rect { public int Left, Top, Right, Bottom; }
     public sealed class MenuEntry {
@@ -245,6 +248,29 @@ if ($PSCmdlet.ParameterSetName -eq 'Startup') {
         if (!$process.HasExited) { $process.Kill(); $process.WaitForExit() }
         $process.Dispose()
     }
+    return
+}
+
+# Only drive the pointer inside the isolated application on a hosted test desktop.
+if ($step.action -eq 'click-setting') {
+    if (!$testProcess -or $env:INKSTONE_TEST_RUNNER -ne 'github-hosted') { throw 'Expected an isolated CI window' }
+    $target = Wait-ForElement {
+        $window = Main-Window
+        if ($step.name) { return Find-ByName $window $step.name }
+        $combo = [System.Windows.Automation.ControlType]::ComboBox
+        $condition = [System.Windows.Automation.PropertyCondition]::new($elementType::ControlTypeProperty, $combo)
+        $window.FindFirst($scopes::Descendants, $condition)
+    } 'settings picker or option'
+    $rect = $target.Current.BoundingRectangle
+    $handle = [InkstoneWindows]::GetForegroundWindow()
+    Assert-TestWindow $handle
+    if ($rect.IsEmpty -or ![InkstoneWindows]::SetCursorPos($rect.X + $rect.Width / 2, $rect.Y + $rect.Height / 2)) {
+        throw 'Could not point at the settings control'
+    }
+    Start-Sleep -Milliseconds 100
+    Assert-TestWindow ([InkstoneWindows]::GetForegroundWindow())
+    [InkstoneWindows]::mouse_event(2, 0, 0, 0, [UIntPtr]::Zero)
+    [InkstoneWindows]::mouse_event(4, 0, 0, 0, [UIntPtr]::Zero)
     return
 }
 

@@ -1,4 +1,4 @@
-墨页 Inkstone 0.38.2 Windows x64 安装组件来源与许可
+墨页 Inkstone 0.38.3 Windows x64 安装组件来源与许可
 
 安装包采用当前用户安装，提供简体中文和英文。安装器及 Inkstone.exe 均未签名。微软的数字签名仅覆盖 WebView2 引导程序。便携版使用系统已有的 WebView2 Runtime，不包含引导程序。
 

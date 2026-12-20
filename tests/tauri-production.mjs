@@ -112,6 +112,16 @@ try {
   }
   assert.deepEqual((await fs.readdir(workspace)).sort(), [mixed, '素材'].sort());
   console.log('PASS 正式版 HTML、PDF 的实际 Windows 导出对话框弹出与取消，原稿保持已保存状态');
+  if (process.env.INKSTONE_TEST_RUNNER === 'github-hosted') {
+    ui('native-menu', { menuPath: ['文件(F)', '偏好设置…'] });
+    ui('find', { name: '偏好设置' });
+    ui('click-setting', { isolatedExecutable: executable });
+    ui('click-setting', { isolatedExecutable: executable, name: 'LF · Unix' });
+    const preferences = async () => JSON.parse(await fs.readFile(path.join(profile, 'preferences.json'), 'utf8')).preferences;
+    await until(async () => (await preferences()).lineEnding === 'lf', '下拉选择未写入偏好文件', 5000);
+    ui('invoke', { name: '关闭偏好设置' });
+    console.log('PASS Windows settings picker opens on mouse click and persists the chosen line ending');
+  }
   ui('close-window');
   assert.deepEqual(await Promise.race([done, delay(12000, null, { ref: false }).then(() => ['超时'])]), [0, null]);
 

@@ -1,3 +1,4 @@
+import { selectSetting } from './settings-choice.mjs';
 // Browser regression for the localized settings surface: instant zh/en
 // switching, focus retention, cross-language search, English keyboard use,
 // dialog focus containment and preservation of every preference row.
@@ -5,7 +6,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { build } from 'rolldown';
 
@@ -25,13 +26,16 @@ try {
       load(id) { if (id === '\0inkstone-css-stub') return 'export default {}'; return null; },
     }],
   });
-  await fs.writeFile(path.join(temporary, 'index.html'), '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>i18n harness</title></head><body><div id="root"></div><script src="harness.js"></script></body></html>');
+  await fs.writeFile(path.join(temporary, 'index.html'), '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="settings-panel.css"><title>i18n harness</title></head><body><div id="root"></div><script src="harness.js"></script></body></html>');
   const executablePath = process.env.INKSTONE_TEST_BROWSER;
   browser = await chromium.launch({ ...(executablePath ? { executablePath } : { channel: 'msedge' }), headless: true });
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   const errors = [];
   page.on('pageerror', error => errors.push(error.stack || error.message));
-  await page.goto(pathToFileURL(path.join(temporary, 'index.html')).href);
+  await page.route('http://127.0.0.1/index.html', route => route.fulfill({ path: path.join(temporary, 'index.html') }));
+  await page.route('http://127.0.0.1/harness.js', route => route.fulfill({ path: path.join(temporary, 'harness.js') }));
+  await page.route('http://127.0.0.1/settings-panel.css', route => route.fulfill({ path: path.join(root, 'src/settings-panel.css') }));
+  await page.goto('http://127.0.0.1/index.html');
   const panel = () => page.locator('dialog.pref-dialog');
   const search = () => panel().locator('input[type="search"]');
   await panel().waitFor();
@@ -55,7 +59,7 @@ try {
     assert.equal(await panel().getByLabel('Interface language', { exact: true }).count(), 1);
     assert.equal(await panel().getByRole('button', { name: 'Done', exact: false }).count(), 1);
     assert.equal(await panel().getByText('Saved automatically to this computer', { exact: true }).count(), 1);
-    assert.equal(await panel().locator('[data-preference="uiLanguage"] option:checked').innerText(), 'English');
+    assert.equal(await panel().locator('[data-preference="uiLanguage"] [role=combobox]').innerText(), 'English');
   });
 
   await step('English search matches English and Chinese copy, notes too, with a working empty state', async () => {
@@ -115,16 +119,16 @@ try {
 
   await step('the real language select switches the UI and keeps its own focus', async () => {
     await panel().getByRole('button', { name: 'General', exact: true }).click();
-    const select = panel().locator('[data-preference="uiLanguage"] select');
+    const select = panel().locator('[data-preference="uiLanguage"] [role=combobox]');
     await select.focus();
-    await select.selectOption('zh-CN');
+    await selectSetting(select, 'zh-CN');
     await page.waitForFunction(() => document.documentElement.lang === 'zh-CN');
     assert.equal(await panel().getByRole('button', { name: '通用', exact: true }).count(), 1);
-    assert.equal(await page.evaluate(() => document.activeElement === document.querySelector('[data-preference="uiLanguage"] select')), true);
-    await select.selectOption('en');
+    assert.equal(await page.evaluate(() => document.activeElement === document.querySelector('[data-preference="uiLanguage"] [role=combobox]')), true);
+    await selectSetting(select, 'en');
     await page.waitForFunction(() => document.documentElement.lang === 'en');
     assert.equal(await panel().getByRole('button', { name: 'General', exact: true }).count(), 1);
-    assert.equal(await page.evaluate(() => document.activeElement === document.querySelector('[data-preference="uiLanguage"] select')), true);
+    assert.equal(await page.evaluate(() => document.activeElement === document.querySelector('[data-preference="uiLanguage"] [role=combobox]')), true);
   });
 
   await step('all shipped preference rows remain available with English labels', async () => {
@@ -132,7 +136,7 @@ try {
     for (const name of ['Files', 'Editor', 'Images', 'Markdown', 'Export', 'Appearance', 'General']) {
       await panel().getByRole('button', { name, exact: true }).click();
       total += await panel().locator('.pref-setting-row').count();
-      assert.equal(await panel().locator('.pref-setting-row input, .pref-setting-row select').evaluateAll(elements => elements.every(element => element.labels?.length > 0)), true, `Missing field labels in ${name}`);
+      assert.equal(await panel().locator('.pref-setting-row input, .pref-setting-row [role=combobox]').evaluateAll(elements => elements.every(element => element.labels?.length > 0)), true, `Missing field labels in ${name}`);
     }
     assert.equal(total, Object.keys(defaults).length);
     assert.equal(total, 52);

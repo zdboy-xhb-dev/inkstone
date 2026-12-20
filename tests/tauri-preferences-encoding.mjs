@@ -1,3 +1,4 @@
+import { selectSetting } from './settings-choice.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs/promises';
@@ -125,7 +126,7 @@ await scenario('preferences', async ({ profile, workspace, start }) => {
       const field = settings().getByLabel(label, { exact: true });
       assert.ok(await field.evaluate(node => node.labels?.length > 0), key);
       if (typeof controlValue === 'boolean') await field.setChecked(controlValue);
-      else if (await field.evaluate(node => node.tagName) === 'SELECT') await field.selectOption(String(controlValue));
+      else if (await field.getAttribute('role') === 'combobox') await selectSetting(field, controlValue);
       else { await field.fill(String(controlValue)); await field.press('Tab'); }
       await until(async () => (await prefs())[key] === expectedValue, `${key} 没有从 UI 写入新值`);
       measured.push(key);

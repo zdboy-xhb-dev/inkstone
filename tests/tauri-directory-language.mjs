@@ -1,3 +1,4 @@
+import { selectSetting } from './settings-choice.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import os from 'node:os';
@@ -177,8 +178,8 @@ try {
 
   await menu('preferences');
   await page.getByRole('button', { name: '通用', exact: true }).click();
-  const language = page.locator('[data-preference="uiLanguage"] select');
-  await language.selectOption('en');
+  const language = page.locator('[data-preference="uiLanguage"] [role=combobox]');
+  await selectSetting(language, 'en');
   await page.getByRole('dialog', { name: 'Preferences' }).waitFor();
   assert.equal(await page.locator('html').getAttribute('lang'), 'en');
   await until(async () => (await page.evaluate(() => window.inkstone.getPreferences())).uiLanguage === 'en', 'The English locale was not persisted');
@@ -193,7 +194,7 @@ try {
   assert.equal(await page.locator('html').getAttribute('lang'), 'en');
   await menu('preferences');
   await page.getByRole('button', { name: 'General', exact: true }).click();
-  await page.locator('[data-preference="uiLanguage"] select').selectOption('system');
+  await selectSetting(page.locator('[data-preference="uiLanguage"] [role=combobox]'), 'system');
   const expected = await page.evaluate(() => window.inkstone.getSystemUiLanguage());
   await until(async () => await page.locator('html').getAttribute('lang') === expected, 'UI does not follow the system locale');
   await page.keyboard.press('Escape');

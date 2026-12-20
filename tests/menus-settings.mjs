@@ -1,3 +1,4 @@
+import { selectSetting } from './settings-choice.mjs';
 // Electron end-to-end evidence. Native dialog decisions are queued; renderer,
 // native menu callbacks, keyboard dispatch, IPC, file writes and PDF printing run.
 // API references: https://playwright.dev/docs/api/class-electron
@@ -134,7 +135,7 @@ async function toggle(label, value, key) {
   await panel().getByText('已自动保存到本机', { exact: true }).waitFor();
 }
 async function select(label, value, key, expected = value) {
-  await panel().getByLabel(label, { exact: true }).selectOption(String(value));
+  await selectSetting(panel().getByRole('combobox', { name: label, exact: true }), value);
   await pref(key, expected);
   await panel().getByText('已自动保存到本机', { exact: true }).waitFor();
 }
@@ -250,7 +251,7 @@ try {
     for (const name of ['文件', '编辑器', '图像', 'Markdown', '导出', '外观', '通用']) {
       await panel().getByRole('button', { name, exact: true }).click();
       fields += await panel().locator('.pref-setting-row').count();
-      assert.equal(await panel().locator('.pref-setting-row input, .pref-setting-row select').evaluateAll(elements => elements.every(element => element.labels?.length > 0)), true, `Missing field labels in ${name}`);
+      assert.equal(await panel().locator('.pref-setting-row input, .pref-setting-row [role=combobox]').evaluateAll(elements => elements.every(element => element.labels?.length > 0)), true, `Missing field labels in ${name}`);
     }
     assert.equal(fields, Object.keys(defaults).length);
     await panel().getByRole('searchbox', { name: '搜索设置', exact: true }).fill('自动保存');
