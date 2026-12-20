@@ -1,3 +1,4 @@
+import { selectSetting } from './settings-choice.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import os from 'node:os';
@@ -128,6 +129,56 @@ try {
     await textEditor.waitFor();
     assert.equal(await page.locator('html').getAttribute('data-inkstone-ready'), 'true');
     assert.equal(await page.locator('.inkstone-bootstrap').count(), 0);
+  });
+  await step('All nine settings pickers open, select and retain values across dialog sessions', async () => {
+    const panel = page.locator('.pref-dialog');
+    const control = key => panel.locator(`[data-preference="${key}"] [role=combobox]`);
+    const prefs = () => page.evaluate(() => window.inkstone.getPreferences());
+    const initial = await prefs();
+    const changes = {
+      lineEnding: 'crlf', tabSize: 8, imageInsertAction: 'copy', markdownBullet: '+',
+      exportPageSize: 'Letter', theme: 'night', fontFamily: 'sans', codeFontFamily: 'Consolas', uiLanguage: 'en',
+    };
+    for (const restore of [false, true]) {
+      await page.setViewportSize(restore ? { width: 640, height: 510 } : { width: 1280, height: 880 });
+      await menu('preferences');
+      await panel.waitFor();
+      const visited = [];
+      for (const tab of await panel.locator('.pref-navigation-item').all()) {
+        await tab.click();
+        for (const trigger of await panel.getByRole('combobox').all()) {
+          const key = await trigger.evaluate(el => el.closest('[data-preference]').dataset.preference);
+          visited.push(key);
+          const expected = (restore ? initial : changes)[key];
+          assert.equal((await prefs())[key], (restore ? changes : initial)[key], key);
+          await selectSetting(trigger, expected);
+          assert.equal((await prefs())[key], expected, key);
+          if (key === 'imageInsertAction') assert.equal(await panel.locator('.pref-text-input').isEnabled(), !restore);
+        }
+      }
+      assert.deepEqual(visited.sort(), Object.keys(changes).sort());
+      await panel.locator('.pref-done-button').click();
+      await panel.waitFor({ state: 'hidden' });
+    }
+    await page.setViewportSize({ width: 1280, height: 880 });
+    await menu('preferences');
+    const ending = control('lineEnding');
+    await ending.click();
+    await page.keyboard.press('End');
+    await page.keyboard.press('Escape');
+    assert.equal(await ending.getAttribute('aria-expanded'), 'false');
+    assert.equal((await prefs()).lineEnding, initial.lineEnding);
+    await ending.press('Space');
+    await ending.press('End');
+    await ending.press('Enter');
+    assert.equal((await prefs()).lineEnding, 'crlf');
+    await selectSetting(ending, initial.lineEnding);
+    await ending.click();
+    await panel.locator('.pref-page-heading').click();
+    assert.equal(await panel.getByRole('listbox').count(), 0);
+    await page.keyboard.press('Escape');
+    await panel.waitFor({ state: 'hidden' });
+    assert.deepEqual(await prefs(), initial);
   });
   await step('TXT reading blocks menu, keyboard and clipboard writes while copy, search and paging work', async () => {
     await page.getByRole('button', { name: '阅读', exact: true }).click();
@@ -363,7 +414,7 @@ try {
     assert.equal(await page.locator('.document-header .document-state:visible').count(), 1);
   });
   assert.deepEqual(pageErrors, []);
-  console.log('10 App startup, editor and reader cases passed in isolated Chromium.');
+  console.log('11 App startup, settings, editor and reader cases passed in isolated Chromium.');
 } finally {
   if (browser) await browser.close();
   if (server) await server.close();

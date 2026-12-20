@@ -182,6 +182,102 @@ function FolderControl({ value, onCommit, disabled, id, descriptionId }: { value
   return <div className="pref-control-stack pref-folder-control"><input id={id} className={`pref-text-input ${errorKey ? 'pref-control-error' : ''}`} type="text" spellCheck={false} value={text} placeholder="assets/images" disabled={disabled} aria-describedby={`${descriptionId}${errorKey ? ` ${id}-error` : ''}`} aria-invalid={Boolean(errorKey)} onFocus={() => { editing.current = true; }} onChange={event => { setText(event.target.value); setErrorKey(''); }} onBlur={commit} onKeyDown={event => { if (event.key === 'Enter' && !event.nativeEvent.isComposing) { event.preventDefault(); event.currentTarget.blur(); } }} />{errorKey && <span className="pref-field-error" id={`${id}-error`} role="alert">{t(`settings.error.${errorKey}`)}</span>}</div>;
 }
 
+// Keep the popup in the modal's WebView, including when native picker windows
+// cannot take focus. The trigger keeps DOM focus while the list is open.
+function ChoiceControl({ field, value, disabled, id, descriptionId, onCommit }: {
+  field: Field; value: string | number; disabled: boolean; id: string; descriptionId: string;
+  onCommit(value: string | number): void;
+}) {
+  const { t } = useI18n();
+  const options = field.options!;
+  const selected = Math.max(0, options.findIndex(item => item.value === value));
+  const [active, setActive] = useState<number | null>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const list = useRef<HTMLDivElement>(null);
+  const open = active !== null;
+  const listId = id + '-list';
+
+  useLayoutEffect(() => {
+    if (!open) return;
+    const button = trigger.current!;
+    const popup = list.current!;
+    const dialog = button.closest('dialog')!;
+    function place() {
+      const rect = button.getBoundingClientRect();
+      const bounds = dialog.getBoundingClientRect();
+      const viewport = button.closest('.pref-content')!.getBoundingClientRect();
+      if (rect.bottom <= viewport.top || rect.top >= viewport.bottom) { setActive(null); return; }
+      const below = bounds.bottom - rect.bottom - 10;
+      const above = rect.top - bounds.top - 10;
+      const up = below < popup.scrollHeight + 2 && above > below;
+      Object.assign(popup.style, {
+        width: rect.width + 'px', left: rect.left + 'px',
+        maxHeight: Math.max(0, up ? above : below) + 'px',
+        top: up ? 'auto' : rect.bottom + 4 + 'px',
+        bottom: up ? window.innerHeight - rect.top + 4 + 'px' : 'auto',
+      });
+    }
+    function dismiss(event: Event) {
+      if (!button.parentElement?.contains(event.target as Node)) setActive(null);
+    }
+    place();
+    window.addEventListener('resize', place);
+    document.addEventListener('scroll', place, true);
+    document.addEventListener('pointerdown', dismiss, true);
+    return () => {
+      window.removeEventListener('resize', place);
+      document.removeEventListener('scroll', place, true);
+      document.removeEventListener('pointerdown', dismiss, true);
+    };
+  }, [open]);
+
+  useLayoutEffect(() => {
+    if (active === null || !list.current) return;
+    const popup = list.current;
+    const option = popup.children[active] as HTMLElement;
+    const bottom = option.offsetTop + option.offsetHeight;
+    if (option.offsetTop < popup.scrollTop) popup.scrollTop = option.offsetTop;
+    else if (bottom > popup.scrollTop + popup.clientHeight) popup.scrollTop = bottom - popup.clientHeight;
+  }, [active]);
+
+  function choose(index: number) {
+    setActive(null);
+    if (options[index].value !== value) onCommit(options[index].value);
+  }
+
+  return <div className="pref-select-wrap">
+    <button type="button" ref={trigger} id={id} disabled={disabled} role="combobox"
+      aria-expanded={open} aria-controls={open ? listId : undefined} aria-describedby={descriptionId}
+      aria-activedescendant={open ? listId + '-' + active : undefined}
+      onClick={() => setActive(open ? null : selected)} onBlur={() => setActive(null)}
+      onKeyDown={event => {
+        if (event.nativeEvent.isComposing || event.ctrlKey || event.metaKey) return;
+        switch (event.key) {
+          case 'Escape': if (!open) return; setActive(null); break;
+          case 'Enter': case ' ': if (active === null) setActive(selected); else choose(active); break;
+          case 'ArrowDown': setActive(active === null ? selected : Math.min(active + 1, options.length - 1)); break;
+          case 'ArrowUp': setActive(active === null ? selected : Math.max(active - 1, 0)); break;
+          case 'Home': setActive(0); break;
+          case 'End': setActive(options.length - 1); break;
+          default: return;
+        }
+        event.preventDefault();
+        event.stopPropagation();
+      }}>
+      {t(options[selected].labelKey)}<ChevronRight aria-hidden="true" />
+    </button>
+    {open && <div ref={list} id={listId} role="listbox" aria-label={t(field.labelKey)}
+      onMouseDown={event => event.preventDefault()}>
+      {options.map((item, index) => <div key={item.value} id={listId + '-' + index}
+        role="option" aria-selected={index === selected} data-value={item.value}
+        className={active === index ? 'pref-active-option' : undefined}
+        onClick={() => choose(index)}>
+        {t(item.labelKey)}{index === selected && <Check aria-hidden="true" />}
+      </div>)}
+    </div>}
+  </div>;
+}
+
 function PreferenceField({ field, preferences, onChange }: { field: Field; preferences: Preferences; onChange: Props['onChange'] }) {
   const { t } = useI18n();
   const id = useId();
@@ -192,7 +288,7 @@ function PreferenceField({ field, preferences, onChange }: { field: Field; prefe
   return <div className={`pref-setting-row ${disabled ? 'pref-setting-disabled' : ''} ${field.kind === 'toggle' ? 'pref-toggle-row' : ''}`} data-preference={field.key}>
     <div className="pref-setting-copy"><label htmlFor={id} className="pref-setting-label">{t(field.labelKey)}</label><p id={descriptionId}>{t(field.detailKey)}</p></div>
     {field.kind === 'toggle' && <label className="pref-toggle"><input id={id} type="checkbox" checked={Boolean(value)} disabled={disabled} aria-describedby={descriptionId} onChange={event => patch(event.target.checked)} /><span className="pref-toggle-track" aria-hidden="true"><span /></span></label>}
-    {field.kind === 'select' && <div className={`pref-select-wrap ${field.key === 'theme' ? 'pref-theme-select' : ''}`}><select id={id} value={String(value)} disabled={disabled} aria-describedby={descriptionId} onChange={event => patch(typeof field.options?.[0]?.value === 'number' ? Number(event.target.value) : event.target.value)}>{field.options?.map(item => <option value={item.value} key={item.value}>{t(item.labelKey)}</option>)}</select><ChevronRight aria-hidden="true" /></div>}
+    {field.kind === 'select' && <ChoiceControl field={field} value={value as string | number} disabled={disabled} id={id} descriptionId={descriptionId} onCommit={patch} />}
     {field.kind === 'number' && <NumberControl field={field} value={Number(value)} disabled={disabled} id={id} descriptionId={descriptionId} onCommit={patch} />}
     {field.kind === 'text' && <FolderControl value={String(value)} disabled={disabled} id={id} descriptionId={descriptionId} onCommit={patch} />}
   </div>;

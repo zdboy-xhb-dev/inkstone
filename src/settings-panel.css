@@ -68,10 +68,14 @@
 .pref-toggle > input:focus-visible + .pref-toggle-track { outline: 2px solid var(--accent); outline-offset: 4px; }
 .pref-toggle > input:disabled + .pref-toggle-track { opacity: .4; }
 .pref-select-wrap { position: relative; max-width: 228px; width: 204px; flex-shrink: 0; }
-.pref-select-wrap > select { appearance: none; width: 100%; height: 36px; padding: 0 31px 0 11px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); font-size: 11px; cursor: pointer; text-overflow: ellipsis; }
-.pref-select-wrap > select:hover:not(:disabled) { border-color: var(--faint, var(--muted)); }
-.pref-select-wrap > svg { position: absolute; pointer-events: none; top: 12px; right: 10px; width: 11px; height: 11px; transform: rotate(90deg); color: var(--muted); }
-.pref-select-wrap > select:disabled { opacity: .5; }
+.pref-select-wrap > button { position: relative; width: 100%; height: 36px; text-align: left; padding: 0 31px 0 11px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pref-select-wrap > button:hover, .pref-select-wrap > button[aria-expanded=true] { border-color: var(--accent); }
+.pref-select-wrap > button svg { position: absolute; top: 10px; right: 10px; width: 14px; height: 14px; transform: rotate(90deg); color: var(--muted); }
+.pref-select-wrap > button[aria-expanded=true] svg { transform: rotate(-90deg); }
+.pref-select-wrap [role=listbox] { position: fixed; z-index: 2; overflow-y: auto; overscroll-behavior: contain; padding: 4px; background: var(--canvas); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); }
+.pref-select-wrap [role=option] { display: flex; justify-content: space-between; align-items: center; min-height: 34px; padding: 5px 8px; border-radius: 4px; cursor: pointer; font-size: 12px; }
+.pref-select-wrap [role=option] svg { flex: none; width: 15px; height: 15px; color: var(--accent); }
+.pref-select-wrap .pref-active-option, .pref-select-wrap [role=option]:hover { background: var(--selected); }
 .pref-control-stack { display: flex; flex-direction: column; gap: 7px; align-items: flex-end; max-width: 230px; flex-shrink: 0; }
 .pref-number-control { display: flex; align-items: center; gap: 6px; width: 114px; height: 36px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); padding: 0 9px 0 10px; }
 .pref-number-control:focus-within { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }

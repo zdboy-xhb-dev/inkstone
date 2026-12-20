@@ -39,6 +39,7 @@ jobs:
             echo "::error::$(grep -m1 -A20 -E 'not ok|^Error:' "$RUNNER_TEMP/tests.tap" | tr '\n' ' ')"
             exit 1
           fi
+          node tests/i18n-ui.mjs
           if ! node tests/app-editor.mjs 2>&1 | tee "$RUNNER_TEMP/editor.log"; then
             echo "::error::$(tail -30 "$RUNNER_TEMP/editor.log" | tr '\n' ' ')"
             exit 1
@@ -99,6 +100,8 @@ jobs:
           name: Inkstone-windows-x64-${{ github.sha }}
           path: release
       - name: Verify checksums and run packaged Inkstone in WebView2
+        env:
+          INKSTONE_TEST_RUNNER: ${{ runner.environment }}
         run: |
           foreach ($line in Get-Content release/SHA256SUMS.txt) {
             $hash, $file = $line -split '  ', 2
