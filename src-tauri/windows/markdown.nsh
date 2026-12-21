@@ -32,8 +32,29 @@ Var InkstoneTxtBox
   ${NSD_OnClick} ${box} InkstoneAssociationClicked
 !macroend
 
+; Tauri includes hooks before MUI_PAGE_WELCOME. Declare the welcome page
+; handles here so the callback can resize the existing localized label.
+!define /redef MUI_PAGE_UNINSTALLER_PREFIX ""
+!insertmacro MUI_WELCOMEPAGE_INTERFACE
+!undef MUI_PAGE_UNINSTALLER_PREFIX
+!undef MUI_WELCOMEFINISHPAGE_BITMAP
+
 !define MUI_PAGE_CUSTOMFUNCTION_SHOW InkstoneShowAssociations
 Function InkstoneShowAssociations
+  ; MUI's body label extends from 45u to 175u and clips the first checkbox.
+  ; Reserve the last two rows in dialog units, respecting the current font/DPI.
+  Push $0
+  Push $1
+  Push $2
+  System::Call '*(i 0, i 0, i 195, i 104) p.r0'
+  System::Call 'user32::MapDialogRect(p $mui.WelcomePage, p r0)'
+  System::Call '*$0(i, i, i.r1, i.r2)'
+  System::Free $0
+  ; SWP_NOMOVE | SWP_NOZORDER | SWP_NOACTIVATE
+  System::Call 'user32::SetWindowPos(p $mui.WelcomePage.Text, p 0, i 0, i 0, i r1, i r2, i 0x16)'
+  Pop $2
+  Pop $1
+  Pop $0
   !insertmacro InkstoneChoice "md" "${INKSTONE_MD_CLASS}" $InkstoneMdChoice $InkstoneMdBox 157u "关联 Markdown 文件（.md 等）" "Associate Markdown files (.md, etc.)"
   !insertmacro InkstoneChoice "txt" "${INKSTONE_TXT_CLASS}" $InkstoneTxtChoice $InkstoneTxtBox 175u "关联纯文本文件（.txt）" "Associate plain text files (.txt)"
 FunctionEnd

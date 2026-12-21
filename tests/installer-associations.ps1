@@ -11,6 +11,45 @@ using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Text;
 public static class Wizard {
+    [StructLayout(LayoutKind.Sequential)]
+    struct Rect { public int Left, Top, Right, Bottom; }
+    [StructLayout(LayoutKind.Sequential)]
+    struct Point { public int X, Y; }
+    [DllImport("user32.dll")] static extern bool GetWindowRect(IntPtr h, out Rect rect);
+    [DllImport("user32.dll")] static extern IntPtr WindowFromPoint(Point point);
+    [DllImport("user32.dll")] static extern bool SetCursorPos(int x, int y);
+    [DllImport("user32.dll")] static extern void mouse_event(uint flags, uint dx, uint dy, uint data, UIntPtr extra);
+    [DllImport("user32.dll")] static extern IntPtr GetDC(IntPtr h);
+    [DllImport("user32.dll")] static extern int ReleaseDC(IntPtr h, IntPtr dc);
+    [DllImport("gdi32.dll")] static extern uint GetPixel(IntPtr dc, int x, int y);
+
+    // A clipped sibling can still have WS_VISIBLE and accept BM_CLICK.
+    // Verify the actual screen and hit target before driving the pointer.
+    public static void CheckOption(IntPtr box, bool select) {
+        Rect r;
+        if (!GetWindowRect(box, out r) || !IsWindowEnabled(box)) throw new Exception("Missing checkbox");
+        int height = r.Bottom - r.Top;
+        var point = new Point { X = r.Left + height / 3, Y = r.Top + height / 2 };
+        if (WindowFromPoint(point) != box) throw new Exception("Covered checkbox: " + Text(box));
+        var dc = GetDC(IntPtr.Zero);
+        try {
+            int glyph = 0, label = 0;
+            for (int y = r.Top + 1; y < r.Bottom - 1 && (glyph < 3 || label < 15); y += 2)
+                for (int x = r.Left; x < r.Right; x += 2) {
+                    uint color = GetPixel(dc, x, y);
+                    if ((color & 255) >= 210 && ((color >> 8) & 255) >= 210 && ((color >> 16) & 255) >= 210) continue;
+                    if (x < r.Left + height) glyph++;
+                    else label++;
+                }
+            if (glyph < 3 || label < 15) throw new Exception("Missing visible checkbox or label: " + Text(box));
+        } finally { ReleaseDC(IntPtr.Zero, dc); }
+        if (!select) return;
+        if (!SetCursorPos(point.X, point.Y) || WindowFromPoint(point) != box)
+            throw new Exception("Cannot point at " + Text(box));
+        mouse_event(2, 0, 0, 0, UIntPtr.Zero);
+        mouse_event(4, 0, 0, 0, UIntPtr.Zero);
+    }
+
     delegate bool Callback(IntPtr h, IntPtr data);
     [DllImport("user32.dll")] static extern bool EnumChildWindows(IntPtr h, Callback callback, IntPtr data);
     [DllImport("user32.dll")] static extern bool IsWindowVisible(IntPtr h);
@@ -86,13 +125,14 @@ foreach ($mask in 0,1,2,3) {
             ([Wizard]::Buttons($process.MainWindowHandle) | Where-Object { [Wizard]::Text($_) -match '\.txt' })
     } "TXT option (mask $mask)"
     $window = $process.MainWindowHandle
+    Start-Sleep -Milliseconds 400 # Allow the welcome page to paint.
     $buttons = [Wizard]::Buttons($window)
     foreach ($bit in 1,2) {
         $pattern = if ($bit -eq 1) { '\.md' } else { '\.txt' }
         $box = @($buttons | Where-Object { [Wizard]::Text($_) -match $pattern })
         if ($box.Count -ne 1 -or [Wizard]::Checked($box[0])) { throw "Expected one unchecked $pattern option" }
+        [Wizard]::CheckOption($box[0], [bool]($mask -band $bit))
         if ($mask -band $bit) {
-            [Wizard]::Click($box[0])
             Wait-Until { [Wizard]::Checked($box[0]) } "selection of $pattern"
         }
     }
