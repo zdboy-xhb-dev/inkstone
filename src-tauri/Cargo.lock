@@ -1631,7 +1631,7 @@ dependencies = [
 
 [[package]]
 name = "inkstone"
-version = "0.38.4"
+version = "0.38.5"
 dependencies = [
  "ammonia",
  "arboard",

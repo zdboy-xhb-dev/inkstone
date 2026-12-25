@@ -6,7 +6,11 @@ const motion = $('#motion');
 const animate = () => motion.getAttribute('aria-pressed') !== 'true' && !reduced.matches;
 
 const excerpt = $('#excerpt');
-const chunks = [
+const chunks = siteEnglish ? [
+  [...excerpt.children].map(p => p.textContent),
+  ['“The sky cleared ages ago. Listen. It’s the camphor tree that’s still raining.”', 'I stepped back into the road and looked up. Half the branches shaded the tiled roof. The rest reached out over the valley.'],
+  ['A breeze rose from the valley, catching the sunlit leaves first.', 'Rain pattered overhead again. The woman wiped her fingers on a cloth and poured me a bowl of tea.']
+] : [
   [...excerpt.children].map(p => p.textContent),
   ['“天早就晴了。你听，是那棵樟树还在下雨。”','我退到路心，仰起头。好大一棵树，半边枝叶铺在青瓦上，另半边伸到溪谷里去了。'],
   ['风从谷底上来，先把向阳的那几片叶子吹得一亮。','接着，头顶上便响起一阵密密的雨声。阿婆拿抹布搭了搭手指，给我倒了一碗茶。']
@@ -22,8 +26,14 @@ function display(index, restored) {
   });
   excerpt.replaceChildren(...paragraphs);
   excerpt.classList.toggle('returned', restored);
-  $('#read-state').textContent = restored ? `上次读到${names[index]}，从这里继续` : `${names[index]} · ${index === 0 ? '从头开始' : index === 1 ? '雨声从哪儿来？' : '试读到这里结束'}`;
-  $('#next').firstChild.textContent = index === chunks.length - 1 ? '回到开头 ' : '读下一段 ';
+  if (siteEnglish) {
+    const titles = ['From the beginning', 'Where is the rain coming from?', 'End of sample'];
+    $('#read-state').textContent = restored ? `Resumed at part ${index + 1}` : `Part ${index + 1} · ${titles[index]}`;
+    $('#next').firstChild.textContent = index === chunks.length - 1 ? 'Start over ' : 'Read on ';
+  } else {
+    $('#read-state').textContent = restored ? `上次读到${names[index]}，从这里继续` : `${names[index]} · ${index === 0 ? '从头开始' : index === 1 ? '雨声从哪儿来？' : '试读到这里结束'}`;
+    $('#next').firstChild.textContent = index === chunks.length - 1 ? '回到开头 ' : '读下一段 ';
+  }
   if (animate()) paragraphs.forEach((item, i) => item.animate([
     {opacity:.4, transform:`translateY(${restored ? 0 : 12}px)`},
     {opacity:1, transform:'translateY(0)'}
@@ -39,7 +49,12 @@ $('#restore').addEventListener('click', () => {
 
 const tabs = [...document.querySelectorAll('[role=tab]')];
 const screenImage = $('#screen');
-const previews = [
+const previews = siteEnglish ? [
+  ['write', screenImage.alt, $('#caption').textContent],
+  ['source', 'Markdown source with a chapter outline', 'Switch between source and formatted text without changing your theme.'],
+  ['read', 'Mermaid code alongside a route diagram', 'Edit Mermaid code on the left and see the diagram update on the right, even offline.'],
+  ['reader', 'Dark TXT reader with a chapter list', 'Pick a chapter from the outline. Use the left and right arrow keys to turn pages.']
+] : [
   ['write', screenImage.alt, $('#caption').textContent],
   ['source','浅色主题下《雨停在檐上》的 Markdown 源码和章节大纲。','同一篇文稿，随时在排版和源码之间切换。两种视图都跟随当前主题。'],
   ['read','左侧是 Mermaid 源码，右侧显示青岚山行路图的路线分支。','在左边编辑 Mermaid 源码，右边同步预览流程图。断网也能画。'],

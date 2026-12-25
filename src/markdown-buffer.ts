@@ -3,7 +3,7 @@ import { Extension, type Editor, type JSONContent } from '@tiptap/core';
 import { extractAbsorbedBlankLines, type MarkdownManager } from '@tiptap/markdown';
 import type { Node } from '@tiptap/pm/model';
 import { closeHistory, isHistoryTransaction, undoDepth } from '@tiptap/pm/history';
-import { EditorState, Plugin, PluginKey } from '@tiptap/pm/state';
+import { EditorState, Plugin, PluginKey, Selection } from '@tiptap/pm/state';
 import diff from 'fast-diff';
 
 // The disk bridge normally supplies LF text and separate BOM metadata. Keeping this
@@ -340,7 +340,12 @@ export function prepareDocumentState(editor: Editor, source?: string, prepared?:
   const { schema, plugins } = editor.state;
   const state = EditorState.create({ schema, plugins, doc: prepared && schema.nodeFromJSON(prepared.doc) });
   if (source === undefined) return state;
-  if (!prepared) return state.apply(markdownTransaction(editor, state, source, false));
+  if (!prepared) {
+    // Replacing the blank document maps its caret to the end of the inserted
+    // content. Start like the worker path, before applying any saved view.
+    const tr = markdownTransaction(editor, state, source, false);
+    return state.apply(tr.setSelection(Selection.atStart(tr.doc)));
+  }
   return state.apply(state.tr.setMeta(sourceKey, { source, ranges: prepared.ranges })
     .setMeta('skipTrailingNode', true).setMeta('addToHistory', false));
 }
