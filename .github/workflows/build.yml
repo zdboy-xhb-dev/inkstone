@@ -40,6 +40,7 @@ jobs:
             exit 1
           fi
           node tests/i18n-ui.mjs
+          node tests/site-locale.mjs
           if ! node tests/app-editor.mjs 2>&1 | tee "$RUNNER_TEMP/editor.log"; then
             echo "::error::$(tail -30 "$RUNNER_TEMP/editor.log" | tr '\n' ' ')"
             exit 1

@@ -58,6 +58,11 @@ try {
   await page.addInitScript(({ defaults, records }) => {
     let menu = () => {}, openEvent = () => {}, prefs = { ...defaults, uiLanguage: 'zh-CN', saveOnSwitch: false, autoSave: false, copyMarkdownByDefault: true, theme: 'paper' };
     let active = records[0];
+    if (location.search === '?open-md') {
+      active = { name: 'long.md', path: '/tmp/墨页/long.md', revision: 'long', encoding: 'utf8',
+        markdown: '# Start here\n\n' + 'A paragraph.\n\n'.repeat(180) + 'End.' };
+      records.unshift(active);
+    }
     const tree = () => ({ root: '/tmp/墨页', tree: records.map(({ name, path }) => ({ name, path, relativePath: name, kind: 'file' })), document: active });
     const requests = [];
     const calls = { writes: [], reads: 0, picked: 0, saves: [], exports: [], prepared: 0, startup: 0, shellPainted: 0 };
@@ -413,8 +418,19 @@ try {
     await page.waitForFunction(() => document.activeElement === document.querySelector('.encoding-toolbar summary'));
     assert.equal(await page.locator('.document-header .document-state:visible').count(), 1);
   });
+  await step('Markdown opens at the first heading with the caret at the start', async () => {
+    await page.goto(url + '?open-md');
+    await page.locator('.tiptap[contenteditable=true] h1').waitFor();
+    await page.locator('.tiptap').focus();
+    await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
+    const position = await page.evaluate(() => {
+      const scroll = document.querySelector('#document-scroll');
+      return [scroll.scrollHeight > scroll.clientHeight, scroll.scrollTop, document.querySelector('.tiptap h1').contains(getSelection().anchorNode)];
+    });
+    assert.deepEqual(position, [true, 0, true]);
+  });
   assert.deepEqual(pageErrors, []);
-  console.log('11 App startup, settings, editor and reader cases passed in isolated Chromium.');
+  console.log('12 App startup, settings, editor and reader cases passed in isolated Chromium.');
 } finally {
   if (browser) await browser.close();
   if (server) await server.close();

@@ -27,7 +27,7 @@ await Promise.all([fs.mkdir(longDirectory, { recursive: true }), fs.mkdir(closed
 await Promise.all([
   ...chapters.map(chapter => fs.writeFile(path.join(longDirectory, chapter), `# ${chapter}\n`)),
   fs.writeFile(path.join(closedFolder, '记录补充.md'), '# 补充\n'),
-  fs.writeFile(path.join(profile, 'preferences.json'), JSON.stringify({ version: 1, preferences: { theme: 'night' } })),
+  fs.writeFile(path.join(profile, 'preferences.json'), JSON.stringify({ version: 1, preferences: { theme: 'night', uiLanguage: 'zh-CN' } })),
   fs.writeFile(path.join(workspace, '工作区文稿.md'), '# 独立工作区\n'),
   fs.writeFile(original, initial), fs.writeFile(sibling, '第1章 测试\n'), fs.writeFile(another, '# 另一个文稿\n'),
   fs.writeFile(next, '# 新目录\n'), fs.writeFile(hidden, '# 隐藏文稿\n'),
@@ -44,7 +44,7 @@ try {
   page.on('pageerror', error => errors.push(error.message));
   await name(path.basename(original));
   await folder().getByRole('button', { name: path.basename(sibling), exact: true }).waitFor();
-  assert.equal(await page.locator('html').getAttribute('lang'), 'zh-CN', 'legacy profile must keep Chinese');
+  assert.equal(await page.locator('html').getAttribute('lang'), 'zh-CN', 'explicit Chinese preference must override Windows');
   assert.deepEqual(await folder().getByRole('button').allTextContents(), [path.basename(sibling), path.basename(another)]);
   await page.getByRole('textbox', { name: '筛选文稿' }).fill('10');
   assert.deepEqual(await folder().getByRole('button').allTextContents(), [path.basename(another)]);

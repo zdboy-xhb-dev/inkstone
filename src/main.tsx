@@ -1,3 +1,4 @@
+import { isChineseLocale } from './chinese-locale';
 import { startup as en } from '../shared/locales/app.en.json';
 import { startup as zhCN } from '../shared/locales/app.zh-CN.json';
 import { primeStartupPreview } from './startup-preview';
@@ -11,7 +12,7 @@ performance.mark('inkstone:bootstrap-start');
 const root = document.getElementById('root')!;
 const html = document.documentElement;
 const systemLanguage = navigator.languages?.[0] || navigator.language;
-let locale = /^zh(?:[-_]|$)/i.test(systemLanguage) ? 'zh-CN' : 'en';
+let locale = isChineseLocale(systemLanguage) ? 'zh-CN' : 'en';
 let theme = html.dataset.theme;
 if (theme !== 'light' && theme !== 'dark') {
   theme = 'light';

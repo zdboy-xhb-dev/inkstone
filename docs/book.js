@@ -54,7 +54,7 @@ function inkBook(host, toggle) {
     const active = visible && !stopped && !document.hidden;
     document.documentElement.classList.toggle('paused',!active);
     toggle.setAttribute('aria-pressed',String(stopped));
-    toggle.title=stopped?'播放动效':'暂停动效';
+    toggle.title=siteEnglish ? (stopped ? 'Play animation' : 'Pause animation') : stopped?'播放动效':'暂停动效';
     toggle.setAttribute('aria-label',toggle.title);
     toggle.querySelector('path').setAttribute('d',stopped?'M7 5L19 12 7 19Z':'M8 6v12M16 6v12');
     if(active) frame=requestAnimationFrame(loop);

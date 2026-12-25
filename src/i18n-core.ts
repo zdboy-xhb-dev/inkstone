@@ -1,3 +1,4 @@
+import { isChineseLocale } from './chinese-locale';
 import zhCN from '../shared/locales/ui.zh-CN.json';
 import en from '../shared/locales/ui.en.json';
 
@@ -62,7 +63,7 @@ export function normalizeLocale(tag: string | null | undefined): Locale | null {
   if (typeof tag !== 'string') return null;
   const normalized = tag.trim().replace(/_/g, '-').toLowerCase();
   if (!normalized) return null;
-  if (normalized === 'zh' || normalized.startsWith('zh-')) return 'zh-CN';
+  if (isChineseLocale(normalized)) return 'zh-CN';
   if (normalized === 'en' || normalized.startsWith('en-')) return 'en';
   return null;
 }
@@ -70,13 +71,11 @@ export function normalizeLocale(tag: string | null | undefined): Locale | null {
 /**
  * Resolves the stored preference against the OS language reported by the Rust
  * host (or navigator.language). Explicit zh-CN/en wins; `system` follows the
- * system and unsupported systems fall back to English. A missing value is a
- * legacy profile and keeps simplified Chinese, per the migration contract.
+ * system and unsupported systems fall back to English. Missing preferences also follow the system.
  */
 export function resolveLocale(language?: string | null, systemLanguage?: string | null): Locale {
   if (language === 'zh-CN' || language === 'en') return language;
-  if (language === 'system') return normalizeLocale(systemLanguage) ?? SYSTEM_FALLBACK_LOCALE;
-  return normalizeLocale(language) ?? DEFAULT_LOCALE;
+  return normalizeLocale(language) ?? normalizeLocale(systemLanguage) ?? SYSTEM_FALLBACK_LOCALE;
 }
 
 function lookup(catalog: Catalog, key: string): string | undefined {

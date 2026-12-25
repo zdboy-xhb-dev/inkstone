@@ -382,6 +382,8 @@ test('document open receipt and confirmed-body loading stay independent', { time
     await waitForBody('第三篇.md');
     await page.waitForFunction(() => !document.querySelector('.file-row.is-open-pending') && !document.querySelector('.document-transition__badge'));
     assert.equal(await title.textContent(), '第三篇.md');
+    // Focus restoration is scheduled on the next animation frame.
+    await page.waitForFunction(() => document.activeElement?.matches('.tiptap'), null, { timeout: 2000 });
     assert.equal(await rich.evaluate(editor => document.activeElement === editor), true);
     await page.evaluate(() => window.openingFeedback.release('C:/墨页/第一篇.md'));
   });

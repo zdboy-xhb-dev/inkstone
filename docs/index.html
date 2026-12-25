@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#fdfcf9">
   <link rel="canonical" href="https://zdboy-xhb-dev.github.io/inkstone/">
   <meta property="og:url" content="https://zdboy-xhb-dev.github.io/inkstone/">
-  <title>墨页 Inkstone · Windows Markdown 阅读器</title>
+  <title data-en="Inkstone · Markdown reader for Windows">墨页 Inkstone · Windows Markdown 阅读器</title>
   <meta name="description" content="墨页，一款轻快的 MD 阅读器。启动快，读得舒服。支持在 Windows 上离线阅读和编辑 Markdown。">
   <meta property="og:title" content="墨页 Inkstone · Markdown，即开即读。">
   <meta property="og:description" content="墨页，一款轻快的 MD 阅读器。启动快，读得舒服。支持在 Windows 上离线阅读和编辑 Markdown。">
@@ -14,12 +14,13 @@
   <link rel="icon" type="image/png" sizes="512x512" href="media/inkstone.png">
   <link rel="icon" type="image/svg+xml" sizes="any" href="media/mark.svg">
   <link rel="apple-touch-icon" href="media/inkstone.png">
+  <script defer src="locale.js"></script>
   <script defer src="book.js"></script>
   <link rel="stylesheet" href="ink.css">
   <script defer src="ink.js"></script>
 </head>
 <body>
-  <a class="skip" href="#setup">跳至下载</a>
+  <a class="skip" href="#setup" data-en="Skip to downloads">跳至下载</a>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="win" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 4l9-1.4V11H2zm10.5-1.6L22 1v10h-9.5zM2 12.5h9v8.7L2 20zm10.5 0H22V23l-9.5-1.5z"/></symbol>
     <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
@@ -31,8 +32,8 @@
   <main>
     <section class="hero" id="download" aria-labelledby="title">
       <header class="wrap">
-        <a href="#download" class="brand"><img src="media/mark.svg" alt="" width="36" height="36">墨页 <b>Inkstone</b></a>
-        <nav aria-label="主导航"><a href="#inside">阅读与编辑</a><a href="#reading">更多功能</a><a href="#guide">安装指南</a></nav>
+        <a href="#download" class="brand" data-en=""><img src="media/mark.svg" alt="" width="36" height="36">墨页 <b>Inkstone</b></a>
+        <nav aria-label="主导航"><a href="#inside" data-en="Read and edit">阅读与编辑</a><a href="#reading" data-en="TXT reader">更多功能</a><a href="#guide" data-en="Installation">安装指南</a></nav>
         <div class="tools">
           <a class="repo" data-project href="https://github.com/zdboy-xhb-dev/inkstone"><span>GitHub</span><svg aria-hidden="true"><use href="#external"/></svg></a>
           <button id="motion" type="button" title="暂停动效" aria-label="暂停动效" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6v12M16 6v12"/></svg></button>
@@ -40,75 +41,75 @@
       </header>
       <div class="wrap stage">
         <div class="intro">
-          <h1 id="title">Markdown <span>即开，即读。</span></h1>
-          <p class="lead">墨页，一款轻快的 MD 阅读器。<br>启动快，读得舒服。</p>
+          <h1 id="title">Markdown <span data-en="Open and read.">即开，即读。</span></h1>
+          <p class="lead" data-en="A lightweight reader for Windows.|Quick to open. Easy on the eyes.">墨页，一款轻快的 MD 阅读器。<br>启动快，读得舒服。</p>
           <div class="actions">
-            <a id="setup" class="primary" href="https://github.com/zdboy-xhb-dev/inkstone/releases/download/v0.38.4/Inkstone_0.38.4_x64-setup.exe"><svg aria-hidden="true"><use href="#win"/></svg>下载 Windows 版</a>
-            <a id="portable" href="https://github.com/zdboy-xhb-dev/inkstone/releases/download/v0.38.4/Inkstone_0.38.4_x64-portable.zip">便携版 ZIP<svg aria-hidden="true"><use href="#down"/></svg></a>
+            <a id="setup" class="primary" href="https://github.com/zdboy-xhb-dev/inkstone/releases/download/v0.38.5/Inkstone_0.38.5_x64-setup.exe" data-en="Get for Windows"><svg aria-hidden="true"><use href="#win"/></svg>下载 Windows 版</a>
+            <a id="portable" href="https://github.com/zdboy-xhb-dev/inkstone/releases/download/v0.38.5/Inkstone_0.38.5_x64-portable.zip" data-en="Portable ZIP">便携版 ZIP<svg aria-hidden="true"><use href="#down"/></svg></a>
           </div>
-          <p class="support">Windows x64 · 免费开源 · 无需注册</p>
+          <p class="support" data-en="Windows x64 · Free and open source · No account needed">Windows x64 · 免费开源 · 无需注册</p>
         </div>
         <button type="button" id="book" aria-label="翻动粒子书页" title="点击翻页"><img src="media/book.webp" fetchpriority="high" width="1480" height="1243" alt=""><canvas aria-hidden="true"></canvas></button>
       </div>
-      <div class="wrap hero-end"><a href="#inside"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v19m-7-7 7 7 7-7"/></svg>看看阅读体验</a><span>本地读写，离线可用</span></div>
+      <div class="wrap hero-end"><a href="#inside" data-en="Explore Inkstone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v19m-7-7 7 7 7-7"/></svg>看看阅读体验</a><span data-en="Works offline">本地读写，离线可用</span></div>
     </section>
     <section class="gallery wrap" id="inside" aria-labelledby="show-title">
-      <h2 id="show-title">按你的习惯读 Markdown</h2>
+      <h2 id="show-title" data-en="Read Markdown your way">按你的习惯读 Markdown</h2>
       <div role="tablist" aria-label="墨页界面预览">
-        <button role="tab" aria-selected="true" aria-controls="preview" id="tab-write"><img src="media/write.webp" width="224" height="140" alt="">即时排版</button>
-        <button role="tab" aria-selected="false" aria-controls="preview" id="tab-source" tabindex="-1"><img src="media/source.webp" width="224" height="140" alt="">源码视图</button>
-        <button role="tab" aria-selected="false" aria-controls="preview" id="tab-read" tabindex="-1"><img src="media/read.webp" width="224" height="140" alt="">流程图</button>
-        <button role="tab" aria-selected="false" aria-controls="preview" id="tab-reader" tabindex="-1"><img src="media/reader.webp" width="224" height="140" alt="">TXT 阅读</button>
+        <button role="tab" aria-selected="true" aria-controls="preview" id="tab-write" data-en="Live editing"><img src="media/write.webp" width="224" height="140" alt="">即时排版</button>
+        <button role="tab" aria-selected="false" aria-controls="preview" id="tab-source" tabindex="-1" data-en="Source"><img src="media/source.webp" width="224" height="140" alt="">源码视图</button>
+        <button role="tab" aria-selected="false" aria-controls="preview" id="tab-read" tabindex="-1" data-en="Diagrams"><img src="media/read.webp" width="224" height="140" alt="">流程图</button>
+        <button role="tab" aria-selected="false" aria-controls="preview" id="tab-reader" tabindex="-1" data-en="TXT reader"><img src="media/reader.webp" width="224" height="140" alt="">TXT 阅读</button>
       </div>
       <figure role="tabpanel" id="preview" tabindex="0" aria-labelledby="tab-write">
-        <figcaption id="caption">读长文，点大纲就能跳到想看的章节。写笔记，标题、引用和清单会随输入排好。</figcaption>
-        <a id="full" href="media/write.webp" target="_blank" rel="noopener" aria-label="在新标签页中查看原图"><img id="screen" src="media/write.webp" width="1280" height="800" alt="墨页浅色编辑器中的《雨停在檐上》，含章节大纲、引用与表格。"><span>查看原图 <svg aria-hidden="true"><use href="#external"/></svg></span></a>
+        <figcaption id="caption" data-en="Jump to a chapter from the outline. As you type, headings, quotes and lists take shape on the page.">读长文，点大纲就能跳到想看的章节。写笔记，标题、引用和清单会随输入排好。</figcaption>
+        <a id="full" href="media/write.webp" target="_blank" rel="noopener" aria-label="在新标签页中查看原图"><img id="screen" src="media/write.webp" width="1280" height="800" alt="墨页浅色编辑器中的《雨停在檐上》，含章节大纲、引用与表格。"><span data-en="Full size">查看原图 <svg aria-hidden="true"><use href="#external"/></svg></span></a>
       </figure>
     </section>
     <section id="reading" class="chapter" aria-labelledby="read-title">
       <div class="wrap read-grid">
         <div class="panel-text">
-          <h2 id="read-title">也支持 TXT 续读</h2>
-          <p>打开长篇 TXT 时，可以先读开头，后面的内容在后台加载。下次打开，墨页会记得你读到了哪儿。</p>
+          <h2 id="read-title" data-en="Pick up where you left off">也支持 TXT 续读</h2>
+          <p data-en="Start reading a long TXT file while the rest loads in the background. Open it again and Inkstone takes you back to your last page.">打开长篇 TXT 时，可以先读开头，后面的内容在后台加载。下次打开，墨页会记得你读到了哪儿。</p>
           <div class="demo-controls">
-            <button id="next" type="button">读下一段 <span aria-hidden="true">↓</span></button>
-            <button id="restore" type="button"><svg aria-hidden="true"><use href="#bookmark"/></svg>关掉再打开</button>
+            <button id="next" type="button" data-en="Read on">读下一段 <span aria-hidden="true">↓</span></button>
+            <button id="restore" type="button" data-en="Reopen"><svg aria-hidden="true"><use href="#bookmark"/></svg>关掉再打开</button>
           </div>
-          <p class="footnote">点「读下一段」，再点「关掉再打开」，体验一下续读。</p>
+          <p class="footnote" data-en="Try “Read on”, then “Reopen” to return to the same passage.">点「读下一段」，再点「关掉再打开」，体验一下续读。</p>
         </div>
         <div class="reader">
-          <div class="read-top"><span>雨停在檐上.txt</span><span>试读</span></div>
+          <div class="read-top"><span data-en="Under the Eaves.txt">雨停在檐上.txt</span><span data-en="Sample">试读</span></div>
           <div class="extract" id="excerpt">
-            <p>过石桥时，雨已经停了。水从伞尖一滴一滴落下来，在石阶上点出一行深色的印子。</p>
-            <p>走到半山茶棚，又听见了雨声。我刚要把伞撑开，煮茶的阿婆就笑着指了指屋顶。</p>
+            <p data-en="The rain had stopped by the time I crossed the stone bridge. Drops from the tip of my umbrella left a trail of dark spots on the steps.">过石桥时，雨已经停了。水从伞尖一滴一滴落下来，在石阶上点出一行深色的印子。</p>
+            <p data-en="Halfway up the hill, I heard rain again. As I reached for my umbrella, the woman at the tea stall smiled and pointed at the roof.">走到半山茶棚，又听见了雨声。我刚要把伞撑开，煮茶的阿婆就笑着指了指屋顶。</p>
           </div>
-          <p id="read-state" role="status">第一段 · 从头开始</p>
+          <p id="read-state" role="status" data-en="Part 1 · From the beginning">第一段 · 从头开始</p>
         </div>
       </div>
     </section>
     <section id="guide" aria-labelledby="guide-title">
       <div class="wrap guide-grid">
-        <div><h2 id="guide-title">下载与安装</h2><p>日常使用，推荐 Windows 安装版。<br>想免安装运行，下载便携版 ZIP。</p><a class="text-link" href="#download">返回下载 ↑</a></div>
+        <div><h2 id="guide-title" data-en="Download and install">下载与安装</h2><p data-en="Use the installer for everyday reading.|For a portable copy, download the ZIP.">日常使用，推荐 Windows 安装版。<br>想免安装运行，下载便携版 ZIP。</p><a class="text-link" href="#download" data-en="Back to downloads ↑">返回下载 ↑</a></div>
         <div class="faq">
-          <details><summary id="runtime-question">安装版需要联网吗？<svg aria-hidden="true"><use href="#plus"/></svg></summary>
-            <p id="runtime-answer">电脑上已有 Microsoft Edge WebView2 时，可以离线安装。缺少它时，安装程序会自动联网下载。装好后，断网也能读写。如果自动下载失败，请先从 <a href="https://developer.microsoft.com/zh-cn/microsoft-edge/webview2/#download-section" rel="noopener" target="_blank">微软官网下载 Evergreen 运行时</a>。<a data-notice href="https://github.com/zdboy-xhb-dev/inkstone/blob/v0.38.4/INSTALLER-NOTICES.txt">查看运行时许可与隐私说明</a>。</p>
+          <details><summary id="runtime-question" data-en="Do I need an internet connection?">安装版需要联网吗？<svg aria-hidden="true"><use href="#plus"/></svg></summary>
+            <p id="runtime-answer" data-en="If Microsoft Edge WebView2 is already installed, setup works offline. Otherwise, the installer downloads it for you. If that fails, ">电脑上已有 Microsoft Edge WebView2 时，可以离线安装。缺少它时，安装程序会自动联网下载。装好后，断网也能读写。如果自动下载失败，请先从 <a href="https://developer.microsoft.com/zh-cn/microsoft-edge/webview2/#download-section" rel="noopener" target="_blank" data-en="get the Evergreen Runtime from Microsoft">微软官网下载 Evergreen 运行时</a>。<a data-notice href="https://github.com/zdboy-xhb-dev/inkstone/blob/v0.38.5/INSTALLER-NOTICES.txt" data-en="Runtime license and privacy information">查看运行时许可与隐私说明</a>。</p>
           </details>
-          <details><summary>安装后在哪里打开和卸载？<svg aria-hidden="true"><use href="#plus"/></svg></summary>
-            <p>在 Windows 开始菜单搜索「墨页」或「Inkstone」。安装向导首页可分别勾选「关联 Markdown 文件（.md 等）」和「关联纯文本文件（.txt）」。首次安装时两项默认均不勾选。最后一步可选择创建桌面快捷方式。卸载时，在安装目录双击「卸载墨页.exe」，也可以从 Windows「已安装的应用」中卸载。</p>
+          <details><summary data-en="How do I open or uninstall Inkstone?">安装后在哪里打开和卸载？<svg aria-hidden="true"><use href="#plus"/></svg></summary>
+            <p data-en="Search for Inkstone in the Windows Start menu. During setup you can associate Markdown and TXT files separately. Both are off by default on a new installation. The last step offers a desktop shortcut. To uninstall, open Installed apps in Windows Settings and select Inkstone.">在 Windows 开始菜单搜索「墨页」或「Inkstone」。安装向导首页可分别勾选「关联 Markdown 文件（.md 等）」和「关联纯文本文件（.txt）」。首次安装时两项默认均不勾选。最后一步可选择创建桌面快捷方式。卸载时，在安装目录双击「卸载墨页.exe」，也可以从 Windows「已安装的应用」中卸载。</p>
           </details>
-          <details><summary>便携版怎么用？<svg aria-hidden="true"><use href="#plus"/></svg></summary>
-            <p>完整解压 ZIP，进入 <code>Inkstone-win32-x64</code> 文件夹并双击 <code>Inkstone.exe</code>。电脑仍需 WebView2。两版共用当前 Windows 用户目录中的偏好、工作区记录和草稿。</p>
+          <details><summary data-en="How do I run the portable version?">便携版怎么用？<svg aria-hidden="true"><use href="#plus"/></svg></summary>
+            <p data-en="Extract the entire ZIP, open | and double-click |. WebView2 is required. Both versions share preferences, workspace history and drafts in your Windows profile.">完整解压 ZIP，进入 <code>Inkstone-win32-x64</code> 文件夹并双击 <code>Inkstone.exe</code>。电脑仍需 WebView2。两版共用当前 Windows 用户目录中的偏好、工作区记录和草稿。</p>
           </details>
-          <details><summary>Windows 提示未知发布者怎么办？<svg aria-hidden="true"><use href="#plus"/></svg></summary>
-            <p>本版尚未进行代码签名。请核对下载来源与 <a href="https://github.com/zdboy-xhb-dev/inkstone/releases/download/v0.38.4/SHA256SUMS.txt">SHA-256 校验清单</a>。可用 PowerShell 的 <code>Get-FileHash</code> 查看文件摘要。若来源无法确认或摘要不符，请勿运行。</p>
+          <details><summary data-en="Why does Windows say “Unknown publisher”?">Windows 提示未知发布者怎么办？<svg aria-hidden="true"><use href="#plus"/></svg></summary>
+            <p data-en="The app is unsigned. Check the download source and compare the | with the output of | in PowerShell. If the source is unclear or the hashes differ, do not run the file.">本版尚未进行代码签名。请核对下载来源与 <a href="https://github.com/zdboy-xhb-dev/inkstone/releases/download/v0.38.5/SHA256SUMS.txt" data-en="published SHA-256 checksums">SHA-256 校验清单</a>。可用 PowerShell 的 <code>Get-FileHash</code> 查看文件摘要。若来源无法确认或摘要不符，请勿运行。</p>
           </details>
-          <details><summary>支持哪些文稿格式？<svg aria-hidden="true"><use href="#plus"/></svg></summary>
-            <p>主要用于阅读和编辑 Markdown，支持代码高亮、公式和 Mermaid 图表，可导出 HTML 和 PDF。也能读写 TXT、导入 XMind 大纲、编辑 HTML 源码和预览静态页面。HTML 预览不会运行网页脚本。</p>
+          <details><summary data-en="Which formats can I open?">支持哪些文稿格式？<svg aria-hidden="true"><use href="#plus"/></svg></summary>
+            <p data-en="Read and edit Markdown with syntax highlighting, math and Mermaid diagrams. Export to HTML or PDF, read and edit TXT, import XMind outlines and edit HTML with a static preview. Scripts do not run in the preview.">主要用于阅读和编辑 Markdown，支持代码高亮、公式和 Mermaid 图表，可导出 HTML 和 PDF。也能读写 TXT、导入 XMind 大纲、编辑 HTML 源码和预览静态页面。HTML 预览不会运行网页脚本。</p>
           </details>
         </div>
       </div>
     </section>
   </main>
-  <footer class="wrap"><a class="brand" href="#download"><img src="media/mark.svg" width="32" height="32" alt="">墨页 <b>Inkstone</b></a><span>墨页 0.38.4　·　© 2026 Inkstone contributors</span><a data-github href="https://github.com/zdboy-xhb-dev/inkstone">GitHub</a><a href="https://github.com/zdboy-xhb-dev/inkstone/releases/download/v0.38.4/Inkstone_0.38.4_source.zip">源码 ZIP</a><a href="https://github.com/zdboy-xhb-dev/inkstone/releases/download/v0.38.4/SHA256SUMS.txt">校验清单</a><a href="https://github.com/zdboy-xhb-dev/inkstone/releases">发布记录</a><a data-license href="https://github.com/zdboy-xhb-dev/inkstone/blob/v0.38.4/LICENSE">MIT 许可</a></footer>
+  <footer class="wrap"><a class="brand" href="#download" data-en=""><img src="media/mark.svg" width="32" height="32" alt="">墨页 <b>Inkstone</b></a><span data-en="Inkstone 0.38.5 · © 2026 Inkstone contributors">墨页 0.38.5　·　© 2026 Inkstone contributors</span><a data-github href="https://github.com/zdboy-xhb-dev/inkstone">GitHub</a><a href="https://github.com/zdboy-xhb-dev/inkstone/releases/download/v0.38.5/Inkstone_0.38.5_source.zip" data-en="Source ZIP">源码 ZIP</a><a href="https://github.com/zdboy-xhb-dev/inkstone/releases/download/v0.38.5/SHA256SUMS.txt" data-en="Checksums">校验清单</a><a href="https://github.com/zdboy-xhb-dev/inkstone/releases" data-en="Releases">发布记录</a><a data-license href="https://github.com/zdboy-xhb-dev/inkstone/blob/v0.38.5/LICENSE" data-en="MIT license">MIT 许可</a></footer>
 </body>
 </html>

@@ -122,7 +122,10 @@ test('locale resolution follows explicit choice, system language and the legacy 
     assert.equal(core.resolveLocale('system', null), 'en');
     assert.equal(core.resolveLocale('zh-CN', 'en-US'), 'zh-CN');
     assert.equal(core.resolveLocale('en', 'zh-CN'), 'en');
-    assert.equal(core.resolveLocale(undefined, 'en-US'), 'zh-CN', 'legacy profiles without the field keep simplified Chinese');
+    assert.equal(core.resolveLocale(undefined, 'en-US'), 'en', 'profiles without a language follow the system');
+    for (const tag of ['zh-HK', 'zh-MO', 'zh-TW', 'zh-SG', 'yue-HK', 'cmn-Hans']) {
+      assert.equal(core.resolveLocale('system', tag), 'zh-CN');
+    }
     assert.equal(core.resolveLocale(null, 'zh-CN'), 'zh-CN');
     assert.equal(core.resolveLocale('zh_CN', 'en-US'), 'zh-CN');
     assert.equal(core.resolveLocale('en-US', 'zh-CN'), 'en');
