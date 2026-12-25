@@ -218,6 +218,8 @@ mod tests {
         assert_eq!(language_for_langid(0x0404), Language::ZhCn); // zh-TW
         assert_eq!(language_for_langid(0x0c04), Language::ZhCn); // zh-HK
         assert_eq!(language_for_langid(0x1004), Language::ZhCn); // zh-SG
+        assert_eq!(language_for_langid(0x1404), Language::ZhCn); // zh-MO
+        assert_eq!(language_for_langid(0x040c), Language::En); // fr-FR
 
         assert_eq!(Language::ZhCn.setting(), ZH_CN);
         assert_eq!(Language::En.setting(), EN);

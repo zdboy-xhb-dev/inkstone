@@ -97,7 +97,7 @@ export function useI18n(): I18nValue {
 export type I18nProviderProps = {
   /** Resolved locale, for callers that already applied `resolveLocale`. */
   locale?: Locale;
-  /** Stored `uiLanguage` preference. A missing value keeps the legacy zh-CN UI. */
+  /** Stored `uiLanguage` preference. A missing value follows the system. */
   language?: string | null;
   /**
    * Canonical system language supplied by Rust (for example `zh-CN`).

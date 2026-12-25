@@ -81,25 +81,12 @@ impl Profile {
             .get("historyEpoch")
             .and_then(Value::as_u64)
             .unwrap_or(0);
-        let saved_language = value
-            .get("preferences")
-            .and_then(Value::as_object)
-            .and_then(|values| values.get("uiLanguage"))
-            .and_then(Value::as_str)
-            .filter(|language| i18n::SETTINGS.contains(language));
         if let Some(values) = value.get("preferences").and_then(Value::as_object) {
             for (key, value) in values {
                 if validate(key, value).is_ok() {
                     profile.preferences.insert(key.clone(), value.clone());
                 }
             }
-        }
-        // Profiles written before the language preference existed keep the
-        // simplified Chinese native UI instead of silently following Windows.
-        if saved_language.is_none() {
-            profile
-                .preferences
-                .insert("uiLanguage".into(), Value::String(i18n::ZH_CN.into()));
         }
         if profile.flag("rememberRecent") {
             if let Some(recent) = value.get("recent").and_then(Value::as_array) {
@@ -384,14 +371,14 @@ mod tests {
     use serde_json::json;
 
     #[test]
-    fn new_profiles_follow_system_and_old_profiles_migrate_to_chinese() {
+    fn missing_or_invalid_language_follows_system() {
         assert_eq!(Profile::defaults().preferences["uiLanguage"], i18n::SYSTEM);
 
         let legacy = Profile::from_value(&json!({
             "version": 1,
             "preferences": { "theme": "night", "fontSize": 18 }
         }));
-        assert_eq!(legacy.preferences["uiLanguage"], i18n::ZH_CN);
+        assert_eq!(legacy.preferences["uiLanguage"], i18n::SYSTEM);
         assert_eq!(legacy.preferences["theme"], "night");
         assert_eq!(legacy.preferences["fontSize"], 18);
 
@@ -405,7 +392,7 @@ mod tests {
         let invalid = Profile::from_value(&json!({
             "preferences": { "uiLanguage": "fr" }
         }));
-        assert_eq!(invalid.preferences["uiLanguage"], i18n::ZH_CN);
+        assert_eq!(invalid.preferences["uiLanguage"], i18n::SYSTEM);
     }
 
     #[test]
